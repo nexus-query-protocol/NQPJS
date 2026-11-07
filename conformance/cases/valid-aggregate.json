@@ -1,0 +1,26 @@
+{
+  "category": "valid",
+  "description": "Grouping and aggregation.",
+  "query": {
+    "version": "0.1",
+    "groupBy": [
+      {
+        "fields": [
+          "status"
+        ]
+      }
+    ],
+    "aggregate": [
+      {
+        "field": "amount",
+        "function": "sum",
+        "alias": "total"
+      },
+      {
+        "field": "id",
+        "function": "count",
+        "alias": "count"
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "category": "invalid",
+  "description": "An expression must contain one operator.",
+  "query": {
+    "version": "0.1",
+    "filter": {
+      "eq": [
+        "status",
+        "active"
+      ],
+      "gt": [
+        "age",
+        30
+      ]
+    }
+  }
+}

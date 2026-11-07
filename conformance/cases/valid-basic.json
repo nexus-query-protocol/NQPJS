@@ -1,0 +1,27 @@
+{
+  "category": "valid",
+  "description": "Basic select, filter, sort and page.",
+  "query": {
+    "version": "0.1",
+    "select": [
+      "id",
+      "name"
+    ],
+    "filter": {
+      "eq": [
+        "status",
+        "active"
+      ]
+    },
+    "sort": [
+      {
+        "field": "name",
+        "direction": "asc"
+      }
+    ],
+    "page": {
+      "limit": 20,
+      "offset": 0
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "version": "1.0",
+  "select": ["id", "name"],
+  "sort": [{"field": "id", "direction": "asc"}],
+  "page": {"limit": 25, "after": "opaque-cursor-token"}
+}

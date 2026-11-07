@@ -1,0 +1,8 @@
+{
+  "version": "1.0",
+  "atomic": false,
+  "queries": [
+    {"version": "1.0", "select": ["id", "name"], "page": {"limit": 20}},
+    {"version": "1.0", "count": true}
+  ]
+}

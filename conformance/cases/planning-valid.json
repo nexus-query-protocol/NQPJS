@@ -1,0 +1,17 @@
+{
+  "category": "planning-valid",
+  "description": "Query supported by default provider capabilities.",
+  "query": {
+    "version": "0.1",
+    "filter": {
+      "contains": [
+        "name",
+        "a"
+      ]
+    },
+    "count": true,
+    "page": {
+      "limit": 10
+    }
+  }
+}

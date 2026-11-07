@@ -1,0 +1,13 @@
+{
+  "version": "1.0",
+  "sources": [
+    {"name": "customers-eu", "resource": "customers", "endpoint": "https://eu.example.invalid/nqp"},
+    {"name": "customers-us", "resource": "customers", "endpoint": "https://us.example.invalid/nqp"}
+  ],
+  "query": {
+    "version": "1.0",
+    "select": ["id", "name"],
+    "sort": [{"field": "id", "direction": "asc"}]
+  },
+  "merge": "sortAndMerge"
+}

@@ -1,0 +1,38 @@
+{
+  "protocolVersion": "0.1",
+  "suiteVersion": "0.1.0",
+  "cases": [
+    {
+      "file": "valid-basic.json",
+      "category": "valid"
+    },
+    {
+      "file": "valid-functions.json",
+      "category": "valid"
+    },
+    {
+      "file": "valid-aggregate.json",
+      "category": "valid"
+    },
+    {
+      "file": "invalid-page.json",
+      "category": "invalid"
+    },
+    {
+      "file": "invalid-expression.json",
+      "category": "invalid"
+    },
+    {
+      "file": "invalid-operator.json",
+      "category": "invalid"
+    },
+    {
+      "file": "planning-valid.json",
+      "category": "planning-valid"
+    },
+    {
+      "file": "planning-invalid-groupby.json",
+      "category": "planning-invalid"
+    }
+  ]
+}

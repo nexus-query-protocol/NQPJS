@@ -1,0 +1,26 @@
+{
+  "category": "valid",
+  "description": "String and membership functions.",
+  "query": {
+    "version": "0.1",
+    "filter": {
+      "and": [
+        {
+          "contains": [
+            "name",
+            "smith"
+          ]
+        },
+        {
+          "in": [
+            "status",
+            [
+              "active",
+              "pending"
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

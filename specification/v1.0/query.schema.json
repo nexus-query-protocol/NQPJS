@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nexus-query.org/schema/v1.0/query.schema.json",
+  "title": "NQP 1.0 Query",
+  "type": "object",
+  "required": ["version"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": "1.0" },
+    "select": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/field" } },
+    "filter": { "$ref": "#/$defs/expression" },
+    "sort": { "type": "array", "items": { "$ref": "#/$defs/sort" } },
+    "page": { "$ref": "#/$defs/page" },
+    "count": { "type": "boolean" },
+    "distinct": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/field" } },
+    "aggregate": { "type": "array", "items": { "$ref": "#/$defs/aggregate" } },
+    "groupBy": { "type": "array", "items": { "$ref": "#/$defs/groupBy" } }
+  },
+  "$defs": {
+    "field": { "type": "string", "minLength": 1 },
+    "primitive": { "anyOf": [{ "type": "string" }, { "type": "number" }, { "type": "boolean" }, { "type": "null" }] },
+    "fieldValue": { "oneOf": [{ "$ref": "#/$defs/primitive" }, { "type": "array", "items": { "$ref": "#/$defs/primitive" } }] },
+    "pair": {
+      "type": "array",
+      "prefixItems": [{ "$ref": "#/$defs/field" }, { "$ref": "#/$defs/fieldValue" }],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "membershipPair": {
+      "type": "array",
+      "prefixItems": [{ "$ref": "#/$defs/field" }, { "type": "array", "items": { "$ref": "#/$defs/primitive" } }],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "fieldOperand": {
+      "type": "array",
+      "prefixItems": [{ "$ref": "#/$defs/field" }],
+      "minItems": 1,
+      "maxItems": 1
+    },
+    "expression": {
+      "oneOf": [
+        { "type": "object", "required": ["eq"], "additionalProperties": false, "properties": { "eq": { "$ref": "#/$defs/pair" } } },
+        { "type": "object", "required": ["neq"], "additionalProperties": false, "properties": { "neq": { "$ref": "#/$defs/pair" } } },
+        { "type": "object", "required": ["gt"], "additionalProperties": false, "properties": { "gt": { "$ref": "#/$defs/pair" } } },
+        { "type": "object", "required": ["gte"], "additionalProperties": false, "properties": { "gte": { "$ref": "#/$defs/pair" } } },
+        { "type": "object", "required": ["lt"], "additionalProperties": false, "properties": { "lt": { "$ref": "#/$defs/pair" } } },
+        { "type": "object", "required": ["lte"], "additionalProperties": false, "properties": { "lte": { "$ref": "#/$defs/pair" } } },
+        { "type": "object", "required": ["contains"], "additionalProperties": false, "properties": { "contains": { "$ref": "#/$defs/pair" } } },
+        { "type": "object", "required": ["startsWith"], "additionalProperties": false, "properties": { "startsWith": { "$ref": "#/$defs/pair" } } },
+        { "type": "object", "required": ["endsWith"], "additionalProperties": false, "properties": { "endsWith": { "$ref": "#/$defs/pair" } } },
+        { "type": "object", "required": ["in"], "additionalProperties": false, "properties": { "in": { "$ref": "#/$defs/membershipPair" } } },
+        { "type": "object", "required": ["notIn"], "additionalProperties": false, "properties": { "notIn": { "$ref": "#/$defs/membershipPair" } } },
+        { "type": "object", "required": ["isNull"], "additionalProperties": false, "properties": { "isNull": { "$ref": "#/$defs/fieldOperand" } } },
+        { "type": "object", "required": ["isNotNull"], "additionalProperties": false, "properties": { "isNotNull": { "$ref": "#/$defs/fieldOperand" } } },
+        { "type": "object", "required": ["lower"], "additionalProperties": false, "properties": { "lower": { "$ref": "#/$defs/fieldOperand" } } },
+        { "type": "object", "required": ["upper"], "additionalProperties": false, "properties": { "upper": { "$ref": "#/$defs/fieldOperand" } } },
+        { "type": "object", "required": ["and"], "additionalProperties": false, "properties": { "and": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/expression" } } } },
+        { "type": "object", "required": ["or"], "additionalProperties": false, "properties": { "or": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/expression" } } } },
+        { "type": "object", "required": ["not"], "additionalProperties": false, "properties": { "not": { "$ref": "#/$defs/expression" } } }
+      ]
+    },
+    "sort": {
+      "type": "object",
+      "required": ["field"],
+      "additionalProperties": false,
+      "properties": { "field": { "$ref": "#/$defs/field" }, "direction": { "enum": ["asc", "desc"] } }
+    },
+    "page": {
+      "type": "object",
+      "required": ["limit"],
+      "additionalProperties": false,
+      "properties": {
+        "limit": { "type": "integer", "minimum": 1 },
+        "offset": { "type": "integer", "minimum": 0 },
+        "after": { "type": "string", "minLength": 1 },
+        "before": { "type": "string", "minLength": 1 }
+      },
+      "allOf": [{ "not": { "required": ["after", "before"], "properties": { "after": true, "before": true } } }]
+    },
+    "aggregate": {
+      "type": "object",
+      "required": ["field", "function"],
+      "additionalProperties": false,
+      "properties": {
+        "field": { "$ref": "#/$defs/field" },
+        "function": { "enum": ["count", "countDistinct", "sum", "min", "max", "avg"] },
+        "alias": { "$ref": "#/$defs/field" }
+      }
+    },
+    "groupBy": {
+      "type": "object",
+      "required": ["fields"],
+      "additionalProperties": false,
+      "properties": { "fields": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/field" } } }
+    }
+  }
+}

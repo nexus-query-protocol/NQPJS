@@ -1,0 +1,23 @@
+{
+  "category": "planning-invalid",
+  "description": "Query used against a provider that does not support groupBy.",
+  "capabilities": {
+    "supportsGroupBy": false
+  },
+  "query": {
+    "version": "0.1",
+    "groupBy": [
+      {
+        "fields": [
+          "status"
+        ]
+      }
+    ],
+    "aggregate": [
+      {
+        "field": "id",
+        "function": "count"
+      }
+    ]
+  }
+}

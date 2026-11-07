@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nexus-query.org/schema/v0.1/capabilities.schema.json",
+  "title": "NQP v0.1 Capabilities",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "filter": {
+      "type": "boolean"
+    },
+    "select": {
+      "type": "boolean"
+    },
+    "sort": {
+      "type": "boolean"
+    },
+    "page": {
+      "type": "boolean"
+    },
+    "expand": {
+      "type": "boolean"
+    },
+    "aggregate": {
+      "type": "boolean"
+    },
+    "operators": {
+      "type": "object"
+    },
+    "limits": {
+      "type": "object"
+    }
+  }
+}

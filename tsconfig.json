@@ -1,0 +1,34 @@
+{
+    "compilerOptions": {
+        "target": "ES2022",
+        "module": "NodeNext",
+        "moduleResolution": "NodeNext",
+        "strict": true,
+        "declaration": true,
+        "sourceMap": true,
+        "skipLibCheck": true
+    },
+    "references": [
+        {
+            "path": "./packages/core"
+        },
+        {
+            "path": "./packages/node"
+        },
+        {
+            "path": "./packages/postgresql"
+        },
+        {
+            "path": "./packages/pg"
+        },
+        {
+            "path": "./packages/prisma"
+        },
+        {
+            "path": "./packages/fastify"
+        },
+        {
+            "path": "./packages/cli"
+        }
+    ]
+}

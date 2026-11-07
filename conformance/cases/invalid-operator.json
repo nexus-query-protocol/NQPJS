@@ -1,0 +1,13 @@
+{
+  "category": "invalid",
+  "description": "Unknown filter operator.",
+  "query": {
+    "version": "0.1",
+    "filter": {
+      "regex": [
+        "name",
+        "^A"
+      ]
+    }
+  }
+}

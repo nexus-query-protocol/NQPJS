@@ -1,0 +1,25 @@
+{
+  "name": "nexus-query-protocol-node",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Framework-agnostic TypeScript/Node.js implementation of Nexus Query Protocol.",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "test": "npm run test --workspaces",
+    "cli": "node packages/cli/dist/index.js",
+    "conformance": "npm run build --workspace=@nexus-query/core && npm run build --workspace=@nexus-query/cli && node packages/cli/dist/index.js conformance --directory ./conformance",
+    "release:check": "npm run build && npm test && npm run conformance && npm pack --workspaces --dry-run"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "tsx": "^4.23.15",
+    "@types/node": "^26.6.6",
+    "ajv": "^8.17.1"
+  }
+}

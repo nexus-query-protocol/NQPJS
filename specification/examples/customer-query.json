@@ -1,0 +1,17 @@
+{
+  "version": "0.1",
+  "select": ["id", "name", "email"],
+  "filter": {
+    "and": [
+      { "eq": ["status", "active"] },
+      { "gt": ["age", 30] }
+    ]
+  },
+  "sort": [
+    { "field": "name", "direction": "asc" }
+  ],
+  "page": {
+    "limit": 20,
+    "offset": 40
+  }
+}

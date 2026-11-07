@@ -1,0 +1,9 @@
+{
+  "version": "1.0",
+  "constraints": {
+    "requireFilter": true,
+    "maxResultItems": 100,
+    "allowedFields": ["id", "name", "status"],
+    "allowedOperators": ["Eq", "And", "isNull"]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nexus-query.org/schema/v0.1/response.schema.json",
+  "title": "NQP v0.1 Response",
+  "type": "object",
+  "required": [
+    "version",
+    "data",
+    "page"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": "0.1"
+    },
+    "data": {
+      "type": "array"
+    },
+    "page": {
+      "type": "object",
+      "required": [
+        "limit",
+        "offset",
+        "count",
+        "hasMore"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hasMore": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

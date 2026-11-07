@@ -1,0 +1,12 @@
+{
+  "profile": "nqp-v1-core",
+  "protocolVersion": "1.0",
+  "required": {
+    "parse": true,
+    "validate": true,
+    "canonicalize": true,
+    "errors": true,
+    "capabilities": true,
+    "providerCapabilityRejection": true
+  }
+}

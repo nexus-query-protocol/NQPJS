@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nexus-query.org/schema/v1.0/capabilities.schema.json",
+  "title": "NQP 1.0 Capabilities",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": ["version", "operators", "limits"],
+      "additionalProperties": false,
+      "properties": {
+        "version": { "const": "1.0" },
+        "operators": {
+          "type": "object",
+          "required": ["comparison", "logical", "nullChecks", "functions"],
+          "additionalProperties": false,
+          "properties": {
+            "comparison": { "$ref": "#/$defs/stringList" },
+            "logical": { "$ref": "#/$defs/stringList" },
+            "nullChecks": { "$ref": "#/$defs/stringList" },
+            "functions": { "$ref": "#/$defs/stringList" }
+          }
+        },
+        "limits": {
+          "type": "object",
+          "required": ["maxPageSize", "maxSortFields"],
+          "additionalProperties": false,
+          "properties": {
+            "maxPageSize": { "type": "integer", "minimum": 1 },
+            "maxSortFields": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "features": { "type": "object", "additionalProperties": { "type": "boolean" } }
+      }
+    },
+    {
+      "type": "object",
+      "required": ["comparisonOperators", "logicalOperators", "functions", "aggregateFunctions", "supportsCount", "supportsDistinct", "supportsGroupBy"],
+      "additionalProperties": false,
+      "properties": {
+        "comparisonOperators": { "$ref": "#/$defs/stringList" },
+        "logicalOperators": { "$ref": "#/$defs/stringList" },
+        "functions": { "$ref": "#/$defs/stringList" },
+        "aggregateFunctions": { "$ref": "#/$defs/stringList" },
+        "supportsCount": { "type": "boolean" },
+        "supportsDistinct": { "type": "boolean" },
+        "supportsGroupBy": { "type": "boolean" },
+        "supportsCursorPagination": { "type": "boolean" },
+        "supportsBatch": { "type": "boolean" },
+        "supportsSubscriptions": { "type": "boolean" },
+        "supportsFederation": { "type": "boolean" }
+      }
+    }
+  ],
+  "$defs": { "stringList": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } } }
+}
