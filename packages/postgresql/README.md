@@ -1,7 +1,41 @@
-# @nexus-query/postgresql
+# NQP PostgreSQL
 
-PostgreSQL SQL translation primitives for Nexus Query Protocol providers.
+## Source organization
 
-This package does not open database connections and does not depend on an HTTP framework. Database adapters can use `NqpPostgreSqlTranslator` to produce parameterized PostgreSQL statements and bind the returned values through their own driver.
+- `identifiers/postgres-identifier.ts` — PostgreSQL identifier validation, quoting, and source-name parsing.
+- `translator/sql-fragment.ts` — SQL fragment contract.
+- `translator/postgres-translator.ts` — NQP expression and query translation.
+- `catalog/catalog-types.ts` — catalog client, source definition, metadata, and cache contracts.
+- `catalog/field-references.ts` — field-reference collection from queries and expressions.
+- `catalog/postgres-source-catalog.ts` — source allow-list, metadata lookup/cache, and query field validation.
+- `index.ts` — public barrel exports.
 
-`PostgreSqlSourceCatalog` maps public source aliases to configured tables or views, resolves column metadata through `information_schema`, caches metadata, and validates all query field references before execution. Unconfigured aliases are denied by default.
+## Imports
+
+Import public APIs from the package entry point:
+
+```ts
+import {
+    NqpPostgreSqlTranslator,
+    PostgreSqlSourceCatalog,
+    quoteIdentifier,
+    parsePostgreSqlSource,
+    type SqlFragment,
+    type PostgreSqlCatalogClient,
+    type PostgreSqlSourceDefinition,
+    type PostgreSqlSourceCatalogOptions,
+    type PostgreSqlResourceMetadata,
+} from "@nexus-query/postgresql";
+```
+
+Relative imports use `.js` extensions for Node.js ESM projects using
+TypeScript `moduleResolution: "NodeNext"`.
+
+## Change scope
+
+The supplied implementation has been divided into related modules and
+formatted for readability. No intended changes were made to SQL generation,
+parameter ordering, validation rules, metadata caching, or error behavior.
+
+The archive does not include package or TypeScript build configuration;
+those should remain aligned with the existing workspace.

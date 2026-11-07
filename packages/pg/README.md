@@ -1,22 +1,37 @@
-# @nexus-query/pg
+# NQP PostgreSQL Provider
 
-Direct `node-postgres` execution adapter for Nexus Query Protocol.
+## Source layout
 
-The adapter is independent of HTTP frameworks and accepts a `pg` `Pool`, `Client`, or compatible object. Public source aliases must be mapped explicitly to PostgreSQL tables or views.
+- `types/pg-client.ts` — PostgreSQL client contracts and provider options.
+- `errors/postgres-error.ts` — PostgreSQL error-to-protocol-error mapping.
+- `execution/execute-with-signal.ts` — AbortSignal-aware query execution.
+- `pg-nqp-source.ts` — `PgNqpSource` implementation.
+- `index.ts` — public exports.
+
+## Public imports
 
 ```ts
-import { Pool } from "pg";
-import { PgNqpSource } from "@nexus-query/pg";
-
-const source = new PgNqpSource({
-  client: new Pool({ connectionString: process.env.DATABASE_URL }),
-  sources: {
-    customers: "api.customers",
-    customerReport: "reporting.customer_summary"
-  },
-  maxPageSize: 100,
-  queryTimeoutMs: 10_000
-});
+import {
+    PgNqpSource,
+    mapPostgreSqlError,
+    executeWithSignal,
+    type PgNqpSourceOptions,
+    type PgQueryable,
+    type PgQueryConfig,
+    type PgQueryResult,
+} from "@nexus-query/postgresql-provider";
 ```
 
-`NqpExecutionContext.signal` stops awaiting an in-flight request when it is aborted. Because `node-postgres` does not natively consume `AbortSignal`, configure `queryTimeoutMs` to bound the corresponding database operation.
+Relative imports use `.js` extensions for Node.js ESM projects configured
+with TypeScript `moduleResolution: "NodeNext"`.
+
+## Notes
+
+This is a file-organization and formatting pass over the supplied code.
+No algorithms, conditions, error mappings, or public class behavior were
+intentionally changed. `PostgreSqlSourceDefinition` remains imported from
+`@nexus-query/postgresql` in the client-options module and should be
+re-exported by that package as in the original code.
+
+The archive does not include `package.json` or `tsconfig.json`; those should
+be aligned with the existing workspace.
