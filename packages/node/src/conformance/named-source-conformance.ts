@@ -2,7 +2,7 @@ import {
     evaluateConformanceCase,
     nqpCoreProviderCapabilities,
     type NqpConformanceCase,
-} from "@nexus-query/core";
+} from "@nqp/core";
 
 import { NqpNamedQueryService } from "../services/query-service.js";
 import type { NqpExecutionContext } from "../types/execution-context.js";

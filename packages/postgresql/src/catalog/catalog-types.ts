@@ -1,6 +1,6 @@
 import type {
     NqpResourceMetadata,
-} from "@nexus-query/core";
+} from "@nqp/core";
 
 export interface PostgreSqlCatalogClient {
     query<Row extends Record<string, unknown> = Record<string, unknown>>(

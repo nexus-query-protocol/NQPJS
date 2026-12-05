@@ -9,7 +9,7 @@ API gateway / auth
  ↓
 Fastify NQP adapter
  ↓
-@nexus-query/node
+@nqp/node
  ↓
 policy + complexity + provider
  ↓

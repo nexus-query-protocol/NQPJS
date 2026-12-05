@@ -31,7 +31,7 @@ npm run conformance
 nqp conformance --directory ./conformance
 ```
 
-Use `evaluateConformanceCase` from `@nexus-query/core` for protocol and capability checks. Named providers can use `runNamedSourceConformance` from `@nexus-query/node`; valid and planning-valid cases execute against the provider, while rejection cases are evaluated without execution.
+Use `evaluateConformanceCase` from `@nqp/core` for protocol and capability checks. Named providers can use `runNamedSourceConformance` from `@nqp/node`; valid and planning-valid cases execute against the provider, while rejection cases are evaluated without execution.
 
 The manifest currently identifies protocol version `0.1`. These are compatibility vectors used by the v1 implementation profile, not a complete v1 version-negotiation suite.
 

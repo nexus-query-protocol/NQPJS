@@ -28,7 +28,7 @@ export interface PgPoolLike {
 import type {
     PostgreSqlIsolationLevel,
     PostgreSqlSourceDefinition,
-} from "@nexus-query/postgresql";
+} from "@nqp/postgresql";
 
 export interface PgNqpSourceOptions {
     client: PgQueryable;

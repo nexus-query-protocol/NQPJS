@@ -6,7 +6,7 @@ A modular command-line interface for the Nexus Query Protocol.
 
 - Node.js 20 or later
 - pnpm workspace
-- `@nexus-query/core` workspace package
+- `@nqp/core` workspace package
 
 ## Structure
 
@@ -38,12 +38,12 @@ nqp conformance --directory ./conformance
 
 ```bash
 pnpm install
-pnpm --filter @nexus-query/cli typecheck
-pnpm --filter @nexus-query/cli build
-pnpm --filter @nexus-query/cli dev
+pnpm --filter @nqp/cli typecheck
+pnpm --filter @nqp/cli build
+pnpm --filter @nqp/cli dev
 ```
 
-The package expects `@nexus-query/core` to be available in the same pnpm workspace.
+The package expects `@nqp/core` to be available in the same pnpm workspace.
 
 ## Exit codes
 

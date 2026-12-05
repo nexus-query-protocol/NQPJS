@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { validateQuery } from "@nexus-query/core";
+import { validateQuery } from "@nqp/core";
 
 export async function runValidateCommand(args: string[]): Promise<number> {
     const file = args[0];

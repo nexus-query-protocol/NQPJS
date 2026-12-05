@@ -30,7 +30,7 @@ When an in-memory query omits `version`, Node providers serialize successful res
 
 ## Canonical JSON
 
-Canonical NQP JSON is compact UTF-8 JSON with object keys sorted recursively in ascending Unicode code-point order. Array order is preserved. No whitespace is emitted. `canonicalJson` in `@nexus-query/core` implements this representation for signing, caching, and comparisons.
+Canonical NQP JSON is compact UTF-8 JSON with object keys sorted recursively in ascending Unicode code-point order. Array order is preserved. No whitespace is emitted. `canonicalJson` in `@nqp/core` implements this representation for signing, caching, and comparisons.
 
 ## Security limits
 

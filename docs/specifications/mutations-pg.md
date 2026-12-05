@@ -1,6 +1,6 @@
 # NQP `pg` Provider Mutation Specification (Phase 3)
 
-**Packages:** `@nexus-query/pg` (execution), `@nexus-query/postgresql` (catalog)  
+**Packages:** `@nqp/pg` (execution), `@nqp/postgresql` (catalog)  
 **Builds on:** [mutations-runtime.md](./mutations-runtime.md), [mutations-postgresql.md](./mutations-postgresql.md)
 
 ## Enabling mutations (opt-in per source)

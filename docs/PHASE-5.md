@@ -11,7 +11,7 @@ the protocol itself. The wire document remains plain JSON and can still be produ
 
 ## Packages
 
-### `@nexus-query/core`
+### `@nqp/core`
 
 Provides:
 
@@ -20,7 +20,7 @@ Provides:
 - `field()`, `fields()`, `and()`, `or()`, `not()`.
 - client-side structural validation.
 
-### `@nexus-query/client`
+### `@nqp/client`
 
 Provides:
 

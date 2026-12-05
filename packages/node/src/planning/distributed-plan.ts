@@ -1,4 +1,4 @@
-import { estimateQueryCost, type NqpQuery } from "@nexus-query/core";
+import { estimateQueryCost, type NqpQuery } from "@nqp/core";
 
 export function createDistributedPlan(
     q: NqpQuery,

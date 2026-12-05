@@ -1,7 +1,7 @@
-import type { NqpCapabilities, NqpFieldMetadata, NqpQuery, NqpResourceMetadata, NqpResponse, NqpProviderCapabilities } from "@nexus-query/core";
-import { NqpProtocolError, type NqpExecutionContext, type NqpNamedQuerySource, type NqpQuerySource } from "@nexus-query/node";
-import { NqpPostgreSqlTranslator, PostgreSqlSourceCatalog, type PostgreSqlSourceDefinition } from "@nexus-query/postgresql";
-export { NqpPostgreSqlTranslator, PostgreSqlSourceCatalog, parsePostgreSqlSource, quoteIdentifier, type PostgreSqlResourceMetadata, type PostgreSqlSourceDefinition, type SqlFragment } from "@nexus-query/postgresql";
+import type { NqpCapabilities, NqpFieldMetadata, NqpQuery, NqpResourceMetadata, NqpResponse, NqpProviderCapabilities } from "@nqp/core";
+import { NqpProtocolError, type NqpExecutionContext, type NqpNamedQuerySource, type NqpQuerySource } from "@nqp/node";
+import { NqpPostgreSqlTranslator, PostgreSqlSourceCatalog, type PostgreSqlSourceDefinition } from "@nqp/postgresql";
+export { NqpPostgreSqlTranslator, PostgreSqlSourceCatalog, parsePostgreSqlSource, quoteIdentifier, type PostgreSqlResourceMetadata, type PostgreSqlSourceDefinition, type SqlFragment } from "@nqp/postgresql";
 export interface PrismaRawClient { $queryRawUnsafe<T = unknown>(query: string, ...values: unknown[]): Promise<T> }
 export interface PrismaNqpOptions { client: PrismaRawClient; defaultSchema?: string; maxPageSize?: number; maxSortFields?: number; allowedSources?: Iterable<string>; sources?: Record<string, string | PostgreSqlSourceDefinition>; metadataCacheTtlMs?: number; restrictToDefaultSchema?: boolean }
 export class PrismaNqpSource<T = Record<string, unknown>> implements NqpQuerySource<T>, NqpNamedQuerySource<T> {

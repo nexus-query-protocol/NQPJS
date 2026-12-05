@@ -1,5 +1,5 @@
-import type { NqpMutation } from "@nexus-query/core";
-import { NqpProtocolError } from "@nexus-query/node";
+import type { NqpMutation } from "@nqp/core";
+import { NqpProtocolError } from "@nqp/node";
 
 export interface PostgreSqlMutationLimits {
     /** Maximum rows per INSERT. Default 1000. */

@@ -3,14 +3,14 @@
 Install:
 
 ```bash
-npm install fastify fastify-plugin @nexus-query/fastify
+npm install fastify fastify-plugin @nqp/fastify
 ```
 
 ## Generic NQP endpoint
 
 ```ts
 import Fastify from "fastify";
-import nqpFastifyPlugin from "@nexus-query/fastify";
+import nqpFastifyPlugin from "@nqp/fastify";
 
 const app = Fastify();
 await app.register(nqpFastifyPlugin, {
@@ -35,7 +35,7 @@ Pass either a direct `pg` source or a Prisma source through the plugin. A generi
 
 ```ts
 import { Pool } from "pg";
-import { PgNqpSource } from "@nexus-query/pg";
+import { PgNqpSource } from "@nqp/pg";
 
 const [host, port = "5432"] = process.env.PG_HOST!.split(":");
 const pool = new Pool({

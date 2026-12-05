@@ -6,13 +6,13 @@ This is the complete tutorial path for the framework-agnostic Node.js implementa
 
 | Package | Role |
 |---|---|
-| `@nexus-query/core` | Protocol types, expressions, builder, validation, canonical JSON, cost/AI helpers |
-| `@nexus-query/node` | Framework-agnostic execution, security, batching, federation, subscriptions and planning abstractions |
-| `@nexus-query/postgresql` | Driver-independent PostgreSQL identifier validation and SQL translation |
-| `@nexus-query/pg` | Direct PostgreSQL execution using `node-postgres` |
-| `@nexus-query/prisma` | PostgreSQL execution adapter using Prisma's raw SQL boundary |
-| `@nexus-query/fastify` | Fastify plugin adapter |
-| `@nexus-query/cli` | Node.js CLI |
+| `@nqp/core` | Protocol types, expressions, builder, validation, canonical JSON, cost/AI helpers |
+| `@nqp/node` | Framework-agnostic execution, security, batching, federation, subscriptions and planning abstractions |
+| `@nqp/postgresql` | Driver-independent PostgreSQL identifier validation and SQL translation |
+| `@nqp/pg` | Direct PostgreSQL execution using `node-postgres` |
+| `@nqp/prisma` | PostgreSQL execution adapter using Prisma's raw SQL boundary |
+| `@nqp/fastify` | Fastify plugin adapter |
+| `@nqp/cli` | Node.js CLI |
 
 The implementation deliberately has **no Express, Fastify or NestJS dependency in the core runtime**. Fastify, `pg`, and Prisma are adapters. Your application can use NQP with another HTTP framework or another database implementation.
 

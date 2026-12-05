@@ -1,4 +1,4 @@
-# @nexus-query/postgresql
+# @nqp/postgresql
 
 PostgreSQL SQL translation primitives for Nexus Query Protocol providers.
 

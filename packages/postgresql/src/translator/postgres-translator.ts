@@ -4,8 +4,8 @@ import type {
     NqpInsert,
     NqpQuery,
     NqpUpdate,
-} from "@nexus-query/core";
-import { NqpProtocolError } from "@nexus-query/node";
+} from "@nqp/core";
+import { NqpProtocolError } from "@nqp/node";
 
 import { quoteIdentifier, parsePostgreSqlSource } from "../identifiers/postgres-identifier.js";
 import type { SqlFragment } from "./sql-fragment.js";

@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import Fastify from "fastify";
-import { NqpProtocolError, NqpQueryService, NqpSecurityPipeline } from "@nexus-query/node";
-import { PgNqpSource } from "@nexus-query/pg";
+import { NqpProtocolError, NqpQueryService, NqpSecurityPipeline } from "@nqp/node";
+import { PgNqpSource } from "@nqp/pg";
 import { nqpFastifyPlugin } from "../dist/index.js";
 
 const writable = {

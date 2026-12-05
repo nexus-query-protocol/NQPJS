@@ -9,13 +9,13 @@
   "databaseAdapter": "PostgreSQL translation with pg and Prisma execution",
   "httpAdapter": "Fastify",
   "packages": [
-    "@nexus-query/core",
-    "@nexus-query/node",
-    "@nexus-query/postgresql",
-    "@nexus-query/pg",
-    "@nexus-query/prisma",
-    "@nexus-query/fastify",
-    "@nexus-query/cli"
+    "@nqp/core",
+    "@nqp/node",
+    "@nqp/postgresql",
+    "@nqp/pg",
+    "@nqp/prisma",
+    "@nqp/fastify",
+    "@nqp/cli"
   ],
   "documentation": "docs/tutorials/README.md"
 }

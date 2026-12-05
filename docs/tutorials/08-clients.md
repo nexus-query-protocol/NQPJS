@@ -5,7 +5,7 @@ The Node.js version uses the same protocol document from browser, Node, mobile, 
 ## Build with TypeScript
 
 ```ts
-import { and, field, query } from "@nexus-query/core";
+import { and, field, query } from "@nqp/core";
 
 type Customer = { id: number; name: string; age: number; status: string };
 

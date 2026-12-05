@@ -3,8 +3,8 @@
 ## Node.js 1.0.0 — Phase 14
 
 - Added framework-agnostic TypeScript/Node.js implementation.
-- Added `@nexus-query/core` protocol model, builder, validation, canonical JSON, cost estimation and AI constraints.
-- Added `@nexus-query/node` execution/security/runtime abstractions.
+- Added `@nqp/core` protocol model, builder, validation, canonical JSON, cost estimation and AI constraints.
+- Added `@nqp/node` execution/security/runtime abstractions.
 - Added Prisma/PostgreSQL adapter replacing EF Core for the Node edition.
 - Added reusable PostgreSQL translation/catalog and direct `node-postgres` execution packages.
 - Added PostgreSQL table/view endpoint contract: `POST /api/pg/{sourceName}/query`.

@@ -1,4 +1,4 @@
-import { NqpProtocolError } from "@nexus-query/node";
+import { NqpProtocolError } from "@nqp/node";
 
 const CONSTRAINT_KINDS: Record<string, string> = {
     "23505": "unique",

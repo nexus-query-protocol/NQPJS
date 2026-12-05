@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { canonicalJson } from "@nexus-query/core";
+import { canonicalJson } from "@nqp/core";
 
 export async function runFormatCommand(args: string[]): Promise<number> {
     const file = args[0];

@@ -4,7 +4,7 @@ import { resolve, join } from "node:path";
 import {
     evaluateConformanceCase,
     type NqpConformanceCase
-} from "@nexus-query/core";
+} from "@nqp/core";
 
 interface ConformanceManifest {
     cases: Array<{

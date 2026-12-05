@@ -1,7 +1,7 @@
 import type {
     NqpBatchRequest,
     NqpBatchResponse,
-} from "@nexus-query/core";
+} from "@nqp/core";
 
 import { NqpProtocolError } from "../errors/protocol-error.js";
 import type { NqpExecutionContext } from "../types/execution-context.js";

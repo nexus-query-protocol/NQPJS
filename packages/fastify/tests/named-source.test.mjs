@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import Fastify from "fastify";
-import { NqpProtocolError } from "@nexus-query/node";
+import { NqpProtocolError } from "@nqp/node";
 import { nqpFastifyPlugin } from "../dist/index.js";
 
 test("passes PostgreSQL source names separately from NQP documents", async () => {

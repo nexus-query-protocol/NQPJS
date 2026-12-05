@@ -4,10 +4,10 @@
 // The "database" below only logs SQL so the example runs anywhere. For a real
 // database replace `client` with:  new Pool({ host, user, password, database })  (from "pg")
 import Fastify from "fastify";
-import { and, deleteFrom, field, insert, update } from "@nexus-query/core";
-import { NqpNamedQueryService } from "@nexus-query/node";
-import { PgNqpSource } from "@nexus-query/pg";
-import nqpFastifyPlugin from "@nexus-query/fastify";
+import { and, deleteFrom, field, insert, update } from "@nqp/core";
+import { NqpNamedQueryService } from "@nqp/node";
+import { PgNqpSource } from "@nqp/pg";
+import nqpFastifyPlugin from "@nqp/fastify";
 
 const columns = ["id", "name", "email", "status"].map((column_name) => ({
     table_type: "BASE TABLE", column_name, data_type: "text", is_nullable: "YES"

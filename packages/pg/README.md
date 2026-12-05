@@ -19,7 +19,7 @@ import {
     type PgQueryable,
     type PgQueryConfig,
     type PgQueryResult,
-} from "@nexus-query/postgresql-provider";
+} from "@nqp/pg";
 ```
 
 Relative imports use `.js` extensions for Node.js ESM projects configured
@@ -30,7 +30,7 @@ with TypeScript `moduleResolution: "NodeNext"`.
 This is a file-organization and formatting pass over the supplied code.
 No algorithms, conditions, error mappings, or public class behavior were
 intentionally changed. `PostgreSqlSourceDefinition` remains imported from
-`@nexus-query/postgresql` in the client-options module and should be
+`@nqp/postgresql` in the client-options module and should be
 re-exported by that package as in the original code.
 
 The archive does not include `package.json` or `tsconfig.json`; those should

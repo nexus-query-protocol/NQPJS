@@ -1,4 +1,4 @@
-import type { NqpQuery } from "@nexus-query/core";
+import type { NqpQuery } from "@nqp/core";
 
 export function withPostgreSqlSource(
     q: NqpQuery,

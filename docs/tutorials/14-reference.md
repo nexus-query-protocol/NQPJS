@@ -44,11 +44,11 @@ groupBy
 ## Node packages
 
 ```text
-@nexus-query/core
-@nexus-query/node
-@nexus-query/prisma
-@nexus-query/fastify
-@nexus-query/cli
+@nqp/core
+@nqp/node
+@nqp/prisma
+@nqp/fastify
+@nqp/cli
 ```
 
 ## Fastify

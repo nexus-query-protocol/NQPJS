@@ -11,4 +11,4 @@ export {
     type PostgreSqlResourceMetadata,
     type PostgreSqlSourceDefinition,
     type SqlFragment,
-} from "@nexus-query/postgresql";
+} from "@nqp/postgresql";

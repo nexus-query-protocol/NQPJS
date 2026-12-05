@@ -15,15 +15,15 @@ The current architecture follows this flow:
 ```
 Client JSON Document (NqpQuery)
     ↓
-@nexus-query/core (validation, types, capabilities)
+@nqp/core (validation, types, capabilities)
     ↓
-@nexus-query/node (orchestration, security pipeline)
+@nqp/node (orchestration, security pipeline)
     ↓
 Provider Selection (PostgreSQL, Prisma, Custom)
     ↓
-@nexus-query/postgresql (SQL translation)
+@nqp/postgresql (SQL translation)
     ↓
-@nexus-query/pg or @nexus-query/prisma (execution)
+@nqp/pg or @nqp/prisma (execution)
     ↓
 Response Formatting (NqpResponse)
 ```
@@ -33,7 +33,7 @@ Response Formatting (NqpResponse)
 1. **Provider-agnostic protocol**: The protocol defines the logical operation, not SQL syntax
 2. **Capability checking**: Providers declare what they support, protocol doesn't override
 3. **Security-first**: Validation and authorization happen before provider execution
-4. **Driver independence**: @nexus-query/postgresql translates NQP to SQL independently
+4. **Driver independence**: @nqp/postgresql translates NQP to SQL independently
 5. **Framework separation**: Core runtime has no dependency on Fastify or HTTP
 
 ### Current Type System
@@ -67,7 +67,7 @@ export interface NqpQuery {
    - Define transaction semantics
    - Document change tracking contracts
 
-0.2. **Design Mutation Types** (`@nexus-query/core`)
+0.2. **Design Mutation Types** (`@nqp/core`)
    - File: `packages/core/src/types/mutations.ts`
    - Create `NqpInsert<T>` interface
    - Create `NqpUpdate<T>` interface
@@ -105,7 +105,7 @@ export interface NqpQuery {
 
 **Tasks**:
 
-1.1. **Query Source Interface Extension** (`@nexus-query/node`)
+1.1. **Query Source Interface Extension** (`@nqp/node`)
    - File: `packages/node/src/types/query-source.ts`
    - Add `insert()` method to `NqpQuerySource`
    - Add `update()` method to `NqpQuerySource`
@@ -119,7 +119,7 @@ export interface NqpQuery {
    - Add change tracking context
    - Add audit information
 
-1.3. **Query Service Extension** (`@nexus-query/node`)
+1.3. **Query Service Extension** (`@nqp/node`)
    - File: `packages/node/src/services/query-service.ts`
    - Add `insert()` async method
    - Add `update()` async method
@@ -156,7 +156,7 @@ export interface NqpQuery {
 
 **Tasks**:
 
-2.1. **INSERT Translation** (`@nexus-query/postgresql`)
+2.1. **INSERT Translation** (`@nqp/postgresql`)
    - File: `packages/postgresql/src/translator/postgres-translator.ts`
    - Add `translateInsert()` method
    - Handle single-row INSERT
@@ -208,11 +208,11 @@ export interface NqpQuery {
 
 ### Phase 3: Direct PostgreSQL Provider Implementation (VERIFICATION REQUIRED)
 
-**Objective**: Implement mutation execution in the `@nexus-query/pg` provider.
+**Objective**: Implement mutation execution in the `@nqp/pg` provider.
 
 **Tasks**:
 
-3.1. **PgNqpSource Mutation Methods** (`@nexus-query/pg`)
+3.1. **PgNqpSource Mutation Methods** (`@nqp/pg`)
    - File: `packages/pg/src/pg-nqp-source.ts`
    - Implement `insert()` method
    - Implement `update()` method
@@ -253,11 +253,11 @@ export interface NqpQuery {
 
 ### Phase 4: Prisma Provider Implementation (VERIFICATION REQUIRED)
 
-**Objective**: Implement mutation execution in the `@nexus-query/prisma` provider using Prisma's raw SQL.
+**Objective**: Implement mutation execution in the `@nqp/prisma` provider using Prisma's raw SQL.
 
 **Tasks**:
 
-4.1. **PrismaNqpSource Mutation Methods** (`@nexus-query/prisma`)
+4.1. **PrismaNqpSource Mutation Methods** (`@nqp/prisma`)
    - File: `packages/prisma/src/prisma-nqp-source.ts`
    - Implement `insert()` method
    - Implement `update()` method
@@ -295,7 +295,7 @@ export interface NqpQuery {
 
 **Tasks**:
 
-5.1. **Mutation Endpoints** (`@nexus-query/fastify`)
+5.1. **Mutation Endpoints** (`@nqp/fastify`)
    - File: `packages/fastify/src/index.ts`
    - Add POST `/:sourceName/insert` endpoint
    - Add POST `/:sourceName/update` endpoint
@@ -334,7 +334,7 @@ export interface NqpQuery {
 
 **Tasks**:
 
-6.1. **Insert Builder** (`@nexus-query/core`)
+6.1. **Insert Builder** (`@nqp/core`)
    - File: `packages/core/src/query/mutation-builder.ts`
    - Create `NqpInsertBuilder<T>` class
    - Method: `values(record: Partial<T>)`

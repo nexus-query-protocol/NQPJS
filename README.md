@@ -19,22 +19,22 @@ This repository is the **Node.js / TypeScript implementation of NQP 1.0 / Phase 
 
 ```text
 packages/
-├── core/       @nexus-query/core
-├── node/       @nexus-query/node
-├── postgresql/ @nexus-query/postgresql
-├── pg/         @nexus-query/pg
-├── prisma/     @nexus-query/prisma
-├── fastify/    @nexus-query/fastify
-└── cli/        @nexus-query/cli
+├── core/       @nqp/core
+├── node/       @nqp/node
+├── postgresql/ @nqp/postgresql
+├── pg/         @nqp/pg
+├── prisma/     @nqp/prisma
+├── fastify/    @nqp/fastify
+└── cli/        @nqp/cli
 ```
 
 ## Install
 
 ```bash
-npm install @nexus-query/core @nexus-query/node
-npm install @nexus-query/pg pg
-npm install @nexus-query/prisma @prisma/client
-npm install @nexus-query/fastify fastify fastify-plugin
+npm install @nqp/core @nqp/node
+npm install @nqp/pg pg
+npm install @nqp/prisma @prisma/client
+npm install @nqp/fastify fastify fastify-plugin
 ```
 
 ## Fastify + Prisma example
@@ -42,9 +42,9 @@ npm install @nexus-query/fastify fastify fastify-plugin
 ```ts
 import Fastify from "fastify";
 import { PrismaClient } from "@prisma/client";
-import { NqpQueryService } from "@nexus-query/node";
-import { PrismaNqpSource } from "@nexus-query/prisma";
-import nqpFastifyPlugin from "@nexus-query/fastify";
+import { NqpQueryService } from "@nqp/node";
+import { PrismaNqpSource } from "@nqp/prisma";
+import nqpFastifyPlugin from "@nqp/fastify";
 
 const app = Fastify();
 const prisma = new PrismaClient();
@@ -124,11 +124,11 @@ nqp conformance --directory ./conformance
 
 ## Framework independence
 
-Only `@nexus-query/fastify` depends on Fastify. The protocol core, Node runtime, PostgreSQL translator and Prisma adapter do not depend on Fastify. A different HTTP adapter can call `NqpQueryService` directly.
+Only `@nqp/fastify` depends on Fastify. The protocol core, Node runtime, PostgreSQL translator and Prisma adapter do not depend on Fastify. A different HTTP adapter can call `NqpQueryService` directly.
 
 ## Database independence
 
-`@nexus-query/postgresql` owns driver-independent PostgreSQL translation. Use `@nexus-query/pg` for direct `node-postgres` execution or `@nexus-query/prisma` for Prisma raw execution. The runtime uses `NqpQuerySource`, so another provider can be implemented without changing the protocol.
+`@nqp/postgresql` owns driver-independent PostgreSQL translation. Use `@nqp/pg` for direct `node-postgres` execution or `@nqp/prisma` for Prisma raw execution. The runtime uses `NqpQuerySource`, so another provider can be implemented without changing the protocol.
 
 ## Protocol documents
 

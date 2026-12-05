@@ -1,4 +1,4 @@
-import type { NqpQuery, NqpResponse } from "@nexus-query/core";
+import type { NqpQuery, NqpResponse } from "@nqp/core";
 
 import type { NqpExecutionContext } from "../types/execution-context.js";
 

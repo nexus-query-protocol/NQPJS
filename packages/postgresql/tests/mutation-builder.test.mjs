@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { deleteFrom, field, insert, update } from "@nexus-query/core";
+import { deleteFrom, field, insert, update } from "@nqp/core";
 import { NqpPostgreSqlTranslator } from "../dist/index.js";
 
 test("builder documents translate to the expected parameterized SQL", () => {

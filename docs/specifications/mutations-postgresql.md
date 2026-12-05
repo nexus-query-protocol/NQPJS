@@ -1,6 +1,6 @@
 # NQP PostgreSQL Mutation Translation Specification (Phase 2)
 
-**Package:** `@nexus-query/postgresql`  
+**Package:** `@nqp/postgresql`  
 **Builds on:** [mutations.md](./mutations.md), [mutations-runtime.md](./mutations-runtime.md)
 
 The translator only produces SQL (`{ text, params }`); executing it is the provider's job (Phase 3).

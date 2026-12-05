@@ -22,8 +22,8 @@ The same `sources` option works with `PrismaNqpSource`. Use a database role that
 ## 2. Build and run documents
 
 ```ts
-import { deleteFrom, field, insert, update } from "@nexus-query/core";
-import { NqpNamedQueryService } from "@nexus-query/node";
+import { deleteFrom, field, insert, update } from "@nqp/core";
+import { NqpNamedQueryService } from "@nqp/node";
 
 const service = new NqpNamedQueryService(pg);
 

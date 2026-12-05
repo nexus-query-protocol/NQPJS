@@ -1,6 +1,6 @@
-import type { NqpCapabilities, NqpProviderCapabilities, NqpQuery, NqpResourceMetadata, NqpResponse } from "@nexus-query/core";
-import { NqpProtocolError, type NqpExecutionContext, type NqpNamedQuerySource, type NqpQuerySource } from "@nexus-query/node";
-import { NqpPostgreSqlTranslator, PostgreSqlSourceCatalog, type PostgreSqlSourceDefinition } from "@nexus-query/postgresql";
+import type { NqpCapabilities, NqpProviderCapabilities, NqpQuery, NqpResourceMetadata, NqpResponse } from "@nqp/core";
+import { NqpProtocolError, type NqpExecutionContext, type NqpNamedQuerySource, type NqpQuerySource } from "@nqp/node";
+import { NqpPostgreSqlTranslator, PostgreSqlSourceCatalog, type PostgreSqlSourceDefinition } from "@nqp/postgresql";
 
 export interface PgQueryConfig {
   text: string;

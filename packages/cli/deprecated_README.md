@@ -1,4 +1,4 @@
-# @nexus-query/cli
+# @nqp/cli
 
 Node.js/TypeScript package for the Nexus Query Protocol 1.0 implementation.
 

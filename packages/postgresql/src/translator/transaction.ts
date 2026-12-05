@@ -1,4 +1,4 @@
-import { NqpProtocolError } from "@nexus-query/node";
+import { NqpProtocolError } from "@nqp/node";
 
 import { quoteIdentifier } from "../identifiers/postgres-identifier.js";
 import type { SqlFragment } from "./sql-fragment.js";

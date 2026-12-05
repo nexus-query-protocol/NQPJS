@@ -8,7 +8,7 @@ import {
     evaluateConformanceCase,
     validateQuery,
     type NqpConformanceCase
-} from "@nexus-query/core";
+} from "@nqp/core";
 
 
 /* ============================================================

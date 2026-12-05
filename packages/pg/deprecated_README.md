@@ -1,4 +1,4 @@
-# @nexus-query/pg
+# @nqp/pg
 
 Direct `node-postgres` execution adapter for Nexus Query Protocol.
 
@@ -6,7 +6,7 @@ The adapter is independent of HTTP frameworks and accepts a `pg` `Pool`, `Client
 
 ```ts
 import { Pool } from "pg";
-import { PgNqpSource } from "@nexus-query/pg";
+import { PgNqpSource } from "@nqp/pg";
 
 const source = new PgNqpSource({
   client: new Pool({ connectionString: process.env.DATABASE_URL }),

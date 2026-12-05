@@ -1,5 +1,5 @@
-import { NqpProtocolError } from "@nexus-query/node";
-import { mutationErrorForSqlState } from "@nexus-query/postgresql";
+import { NqpProtocolError } from "@nqp/node";
+import { mutationErrorForSqlState } from "@nqp/postgresql";
 
 interface PostgreSqlErrorLike {
     code?: string;

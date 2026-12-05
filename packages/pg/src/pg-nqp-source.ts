@@ -9,14 +9,14 @@ import type {
     NqpResourceMetadata,
     NqpResponse,
     NqpUpdate,
-} from "@nexus-query/core";
+} from "@nqp/core";
 
 import {
     NqpProtocolError,
     type NqpExecutionContext,
     type NqpNamedQuerySource,
     type NqpQuerySource,
-} from "@nexus-query/node";
+} from "@nqp/node";
 
 import {
     DEFAULT_MAX_MUTATION_BATCH_SIZE,
@@ -32,7 +32,7 @@ import {
     savepointSql,
     type PostgreSqlSourceDefinition,
     type SqlFragment,
-} from "@nexus-query/postgresql";
+} from "@nqp/postgresql";
 
 import {
     mapPostgreSqlError,

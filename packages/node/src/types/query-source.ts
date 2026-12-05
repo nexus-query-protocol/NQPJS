@@ -8,7 +8,7 @@ import type {
     NqpQuery,
     NqpResponse,
     NqpUpdate,
-} from "@nexus-query/core";
+} from "@nqp/core";
 
 import type { NqpExecutionContext } from "./execution-context.js";
 

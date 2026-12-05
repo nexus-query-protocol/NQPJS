@@ -28,7 +28,7 @@ Membership: `in`, `notIn`.
 ## Builder
 
 ```ts
-import { and, field, query } from "@nexus-query/core";
+import { and, field, query } from "@nqp/core";
 
 const q = query<Customer>()
   .select("id", "name", "email")

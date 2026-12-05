@@ -32,7 +32,7 @@ import {
     createDistributedPlan,
     runNamedSourceConformance,
     nqpJsonContentType,
-} from "@nexus-query/node";
+} from "@nqp/node";
 ```
 
 The source files use `.js` extensions in relative imports, which is the

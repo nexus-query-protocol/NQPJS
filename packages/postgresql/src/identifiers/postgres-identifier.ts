@@ -1,4 +1,4 @@
-import { NqpProtocolError } from "@nexus-query/node";
+import { NqpProtocolError } from "@nqp/node";
 
 const POSTGRESQL_IDENTIFIER = /^[A-Za-z_][A-Za-z0-9_$]*$/;
 

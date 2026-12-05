@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { runNamedSourceConformance } from "@nexus-query/node";
+import { runNamedSourceConformance } from "@nqp/node";
 import { PgNqpSource } from "../dist/index.js";
 
 test("passes shared conformance cases through the pg adapter", async () => {

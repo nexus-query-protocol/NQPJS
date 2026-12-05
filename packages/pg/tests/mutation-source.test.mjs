@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { NqpNamedQueryService } from "@nexus-query/node";
+import { NqpNamedQueryService } from "@nqp/node";
 import { PgNqpSource, mapPostgreSqlMutationError } from "../dist/index.js";
 
 const metadataRows = ["id", "email", "name", "status"].map((column_name) => ({

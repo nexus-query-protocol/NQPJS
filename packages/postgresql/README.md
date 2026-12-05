@@ -25,7 +25,7 @@ import {
     type PostgreSqlSourceDefinition,
     type PostgreSqlSourceCatalogOptions,
     type PostgreSqlResourceMetadata,
-} from "@nexus-query/postgresql";
+} from "@nqp/postgresql";
 ```
 
 Relative imports use `.js` extensions for Node.js ESM projects using

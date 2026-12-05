@@ -6,7 +6,7 @@ import type {
     FastifyRequest
 } from "fastify";
 
-import type { NqpMutationResponse, NqpQuery } from "@nexus-query/core";
+import type { NqpMutationResponse, NqpQuery } from "@nqp/core";
 
 import {
     NqpNamedQueryService,
@@ -16,7 +16,7 @@ import {
     type NqpNamedQuerySource,
     type NqpQueryService,
     type NqpQueryServiceOptions
-} from "@nexus-query/node";
+} from "@nqp/node";
 
 
 /* ============================================================

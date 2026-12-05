@@ -1,12 +1,12 @@
 # NQP Mutation Builders Specification (Phase 6)
 
-**Package:** `@nexus-query/core`  
+**Package:** `@nqp/core`  
 **Builds on:** [mutations.md](./mutations.md) (document types)
 
 Fluent builders that produce the mutation documents defined in Phase 0. They are API sugar only: no new protocol, no I/O. Output goes straight to `NqpQueryService`, the Fastify routes, or `validateMutation`.
 
 ```ts
-import { insert, update, deleteFrom, field, and } from "@nexus-query/core";
+import { insert, update, deleteFrom, field, and } from "@nqp/core";
 
 interface Customer { id: number; name: string; email: string; status: string }
 

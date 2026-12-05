@@ -1,5 +1,5 @@
-import type { NqpExpression, NqpFieldMetadata, NqpQuery, NqpResourceMetadata } from "@nexus-query/core";
-import { NqpProtocolError } from "@nexus-query/node";
+import type { NqpExpression, NqpFieldMetadata, NqpQuery, NqpResourceMetadata } from "@nqp/core";
+import { NqpProtocolError } from "@nqp/node";
 
 const POSTGRESQL_IDENTIFIER = /^[A-Za-z_][A-Za-z0-9_$]*$/;
 

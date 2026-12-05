@@ -2,7 +2,7 @@ import type {
     NqpExpression,
     NqpMutation,
     NqpQuery,
-} from "@nexus-query/core";
+} from "@nqp/core";
 
 import type { FieldReference } from "./catalog-types.js";
 

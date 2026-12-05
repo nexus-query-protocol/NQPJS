@@ -1,6 +1,6 @@
 # NQP Fastify Mutation Endpoints Specification (Phase 5)
 
-**Package:** `@nexus-query/fastify`  
+**Package:** `@nqp/fastify`  
 **Builds on:** [mutations-runtime.md](./mutations-runtime.md) (service pipeline), [mutations-pg.md](./mutations-pg.md)
 
 ## Enabling

@@ -2,8 +2,8 @@ import type {
     NqpFieldMetadata,
     NqpMutation,
     NqpQuery,
-} from "@nexus-query/core";
-import { NqpProtocolError } from "@nexus-query/node";
+} from "@nqp/core";
+import { NqpProtocolError } from "@nqp/node";
 
 import {
     parsePostgreSqlSource,

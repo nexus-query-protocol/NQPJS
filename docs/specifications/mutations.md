@@ -1,6 +1,6 @@
 # NQP Mutation Protocol Specification
 
-**Status:** implemented in `@nexus-query/core`, `node`, `postgresql`, `pg`, `prisma`, `fastify`.  
+**Status:** implemented in `@nqp/core`, `node`, `postgresql`, `pg`, `prisma`, `fastify`.  
 INSERT, UPDATE and DELETE extend NQP's read-only SELECT with the same pipeline: validation → authorization → capability check → provider → parameterized SQL.
 
 | Document | Covers |

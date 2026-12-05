@@ -1,6 +1,6 @@
 # NQP Prisma Provider Mutation Specification (Phase 4)
 
-**Package:** `@nexus-query/prisma` (shared pieces in `@nexus-query/postgresql`)  
+**Package:** `@nqp/prisma` (shared pieces in `@nqp/postgresql`)  
 **Builds on:** [mutations-pg.md](./mutations-pg.md). Behaviour is the same as the `pg` provider except where listed below.
 
 ## Same as the `pg` provider
@@ -10,7 +10,7 @@
 - Catalog field checks (`mutation.unknownField`), `limit` rejected on views, batch/field limits (`maxMutationBatchSize`, `maxMutationFields`), filter required unless `allowUnfilteredUpdate/Delete`.
 - Already-aborted signals prevent the mutation from starting; once sent, the provider waits for the result.
 - Capabilities report `supportsInsert/Update/Delete` from the configured sources.
-- Errors use the same SQLSTATE mapping (`mutationErrorForSqlState`, now shared from `@nexus-query/postgresql`): constraint violations → `409 mutation.constraintViolation` with `details.kind`, class 22 → `400 mutation.invalidValue`, 40001/40P01/55P03 → `409 mutation.retryable`.
+- Errors use the same SQLSTATE mapping (`mutationErrorForSqlState`, now shared from `@nqp/postgresql`): constraint violations → `409 mutation.constraintViolation` with `details.kind`, class 22 → `400 mutation.invalidValue`, 40001/40P01/55P03 → `409 mutation.retryable`.
 
 ## Execution
 

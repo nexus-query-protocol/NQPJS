@@ -1,6 +1,6 @@
 # NQP Mutation Runtime Specification (Phase 1)
 
-**Package:** `@nexus-query/node` (with validator changes in `@nexus-query/core`)  
+**Package:** `@nqp/node` (with validator changes in `@nqp/core`)  
 **Builds on:** [mutations.md](./mutations.md) (wire format and types)
 
 ## Source contracts

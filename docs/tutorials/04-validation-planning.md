@@ -3,7 +3,7 @@
 ## Validation
 
 ```ts
-import { validateQuery } from "@nexus-query/core";
+import { validateQuery } from "@nqp/core";
 
 const result = validateQuery(query, {
   maxPageSize: 100,
@@ -19,7 +19,7 @@ Client validation is developer tooling, not a security boundary. Validate again 
 ## Canonical JSON
 
 ```ts
-import { canonicalJson } from "@nexus-query/core";
+import { canonicalJson } from "@nqp/core";
 const stable = canonicalJson(query);
 ```
 
@@ -28,7 +28,7 @@ Use it for deterministic logs, hashes and cache keys. Include authorization/tena
 ## Cost estimation
 
 ```ts
-import { estimateQueryCost } from "@nexus-query/core";
+import { estimateQueryCost } from "@nqp/core";
 const estimate = estimateQueryCost(query, 2_000_000);
 ```
 
@@ -36,4 +36,4 @@ The estimate is heuristic. A database-native plan is more authoritative.
 
 ## Distributed planning
 
-`@nexus-query/node` exposes a logical distributed plan abstraction. It does not force a particular cluster, broker or orchestration engine.
+`@nqp/node` exposes a logical distributed plan abstraction. It does not force a particular cluster, broker or orchestration engine.

@@ -1,6 +1,6 @@
 # 11 — CLI
 
-The CLI package is `@nexus-query/cli` and exposes `nqp`.
+The CLI package is `@nqp/cli` and exposes `nqp`.
 
 ## Commands
 

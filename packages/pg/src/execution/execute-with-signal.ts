@@ -1,4 +1,4 @@
-import { NqpProtocolError } from "@nexus-query/node";
+import { NqpProtocolError } from "@nqp/node";
 
 export async function executeWithSignal<Result>(
     operation: Promise<Result>,

@@ -7,7 +7,7 @@ NQP represents opaque cursor intent with `after`/`before`. Providers must implem
 ## Batch
 
 ```ts
-import type { NqpBatchRequest } from "@nexus-query/core";
+import type { NqpBatchRequest } from "@nqp/core";
 const batch: NqpBatchRequest = { atomic: false, queries: [q1, q2] };
 ```
 

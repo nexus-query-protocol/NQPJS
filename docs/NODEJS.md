@@ -4,13 +4,13 @@ The Node.js edition is the active implementation in this repository. It is TypeS
 
 ## Runtime split
 
-- `@nexus-query/core`: protocol semantics.
-- `@nexus-query/node`: server/runtime abstractions.
-- `@nexus-query/postgresql`: driver-independent PostgreSQL SQL translation.
-- `@nexus-query/pg`: direct PostgreSQL execution through `node-postgres`.
-- `@nexus-query/prisma`: PostgreSQL execution adapter through Prisma.
-- `@nexus-query/fastify`: Fastify HTTP adapter.
-- `@nexus-query/cli`: command-line tooling.
+- `@nqp/core`: protocol semantics.
+- `@nqp/node`: server/runtime abstractions.
+- `@nqp/postgresql`: driver-independent PostgreSQL SQL translation.
+- `@nqp/pg`: direct PostgreSQL execution through `node-postgres`.
+- `@nqp/prisma`: PostgreSQL execution adapter through Prisma.
+- `@nqp/fastify`: Fastify HTTP adapter.
+- `@nqp/cli`: command-line tooling.
 
 The original .NET implementation remains useful as a protocol/reference implementation, but this edition replaces its EF Core integration with Prisma.
 

@@ -5,32 +5,32 @@
 - Node.js 20+
 - TypeScript 5.6+
 - PostgreSQL when using the Prisma adapter
-- Prisma 5+ when using `@nexus-query/prisma`
-- Fastify 4+ when using `@nexus-query/fastify`
+- Prisma 5+ when using `@nqp/prisma`
+- Fastify 4+ when using `@nqp/fastify`
 
 ## Install packages
 
 ```bash
-npm install @nexus-query/core @nexus-query/node
+npm install @nqp/core @nqp/node
 ```
 
 For PostgreSQL through Prisma:
 
 ```bash
-npm install @nexus-query/prisma @prisma/client
+npm install @nqp/prisma @prisma/client
 npm install -D prisma
 ```
 
 For Fastify:
 
 ```bash
-npm install @nexus-query/fastify fastify fastify-plugin
+npm install @nqp/fastify fastify fastify-plugin
 ```
 
 CLI:
 
 ```bash
-npm install -D @nexus-query/cli
+npm install -D @nqp/cli
 ```
 
 ## Source checkout

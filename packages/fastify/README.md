@@ -1,4 +1,4 @@
-# @nexus-query/fastify
+# @nqp/fastify
 
 Node.js/TypeScript package for the Nexus Query Protocol 1.0 implementation.
 

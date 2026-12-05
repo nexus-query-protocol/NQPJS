@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import Fastify from "fastify";
 import pg from "pg";
-import { PgNqpSource } from "@nexus-query/pg";
+import { PgNqpSource } from "@nqp/pg";
 import { nqpFastifyPlugin } from "../dist/index.js";
 
 const enabled = process.env.NQP_PG_INTEGRATION === "1";

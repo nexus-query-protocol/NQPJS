@@ -22,7 +22,7 @@ import {
     type PostgreSqlResourceMetadata,
     type PostgreSqlSourceDefinition,
     type SqlFragment,
-} from "@nexus-query/prisma";
+} from "@nqp/prisma";
 ```
 
 Relative imports use `.js` extensions for Node.js ESM projects using

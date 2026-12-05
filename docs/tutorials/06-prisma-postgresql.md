@@ -1,6 +1,6 @@
 # 06 — Prisma / PostgreSQL
 
-The .NET EF Core integration is replaced by `@nexus-query/prisma` in the Node.js implementation.
+The .NET EF Core integration is replaced by `@nqp/prisma` in the Node.js implementation.
 
 ## Prisma client
 
@@ -12,7 +12,7 @@ const prisma = new PrismaClient();
 ## NQP PostgreSQL source
 
 ```ts
-import { PrismaNqpSource } from "@nexus-query/prisma";
+import { PrismaNqpSource } from "@nqp/prisma";
 
 const pg = new PrismaNqpSource({
   client: prisma,

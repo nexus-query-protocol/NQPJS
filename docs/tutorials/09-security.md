@@ -32,7 +32,7 @@ Use server-side tenant enforcement. Never trust a client-provided tenant filter 
 ## AI-agent constraints
 
 ```ts
-import { validateAiConstraints } from "@nexus-query/core";
+import { validateAiConstraints } from "@nqp/core";
 
 const errors = validateAiConstraints(query, {
   requireFilter: true,

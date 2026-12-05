@@ -1,7 +1,7 @@
 import Fastify from "fastify";
-import nqpFastifyPlugin from "@nexus-query/fastify";
+import nqpFastifyPlugin from "@nqp/fastify";
 import { Pool } from "pg";
-import { PgNqpSource } from "@nexus-query/pg";
+import { PgNqpSource } from "@nqp/pg";
 
 const app = Fastify({ logger: true });
 

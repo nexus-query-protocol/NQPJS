@@ -2,7 +2,7 @@ import type {
     PostgreSqlIsolationLevel,
     PostgreSqlMutationLimits,
     PostgreSqlSourceDefinition,
-} from "@nexus-query/postgresql";
+} from "@nqp/postgresql";
 
 export interface PrismaRawClient {
     $queryRawUnsafe<T = unknown>(

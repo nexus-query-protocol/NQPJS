@@ -1,4 +1,4 @@
-# @nexus-query/core
+# @nqp/core
 
 Node.js/TypeScript package for the Nexus Query Protocol 1.0 implementation.
 

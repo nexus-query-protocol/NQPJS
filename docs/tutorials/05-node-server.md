@@ -3,7 +3,7 @@
 NQP's runtime does not require Fastify. Implement `NqpQuerySource` for any framework/database.
 
 ```ts
-import type { NqpQuerySource } from "@nexus-query/node";
+import type { NqpQuerySource } from "@nqp/node";
 
 const source: NqpQuerySource<Customer> = {
   async metadata() { return /* metadata */; },
@@ -15,7 +15,7 @@ const source: NqpQuerySource<Customer> = {
 Wrap it in the service:
 
 ```ts
-import { NqpQueryService } from "@nexus-query/node";
+import { NqpQueryService } from "@nqp/node";
 const service = new NqpQueryService(source, { maxPageSize: 100, maxSortFields: 10 });
 ```
 
@@ -32,7 +32,7 @@ This makes NQP portable to Fastify, Express, Hono, Koa, native `http`, serverles
 For named PostgreSQL endpoints, wrap the provider in `NqpNamedQueryService` and pass the route parameter separately from the NQP document:
 
 ```ts
-import { NqpNamedQueryService } from "@nexus-query/node";
+import { NqpNamedQueryService } from "@nqp/node";
 
 const service = new NqpNamedQueryService(pgSource, {
   maxPageSize: 100,

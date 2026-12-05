@@ -9,8 +9,8 @@ import {
     type NqpMutationResponse,
     type NqpQuery,
     type NqpUpdate,
-} from "@nexus-query/core";
-import type { NqpResponse } from "@nexus-query/core";
+} from "@nqp/core";
+import type { NqpResponse } from "@nqp/core";
 
 import {
     NqpMutationErrorCodes,
