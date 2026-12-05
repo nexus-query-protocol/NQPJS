@@ -1,6 +1,50 @@
-import type { NqpExpression, NqpQuery } from "@nexus-query/core";
+import type {
+    NqpExpression,
+    NqpMutation,
+    NqpQuery,
+} from "@nexus-query/core";
 
 import type { FieldReference } from "./catalog-types.js";
+
+export function collectMutationFieldReferences(
+    mutation: NqpMutation,
+): FieldReference[] {
+    const references: FieldReference[] = [];
+    const add = (field: string, path: string) =>
+        references.push({ field, path });
+
+    if (mutation.action === "insert") {
+        const rows = Array.isArray(mutation.values)
+            ? mutation.values
+            : [mutation.values];
+
+        rows.forEach((row, index) =>
+            Object.keys(row ?? {}).forEach((field) =>
+                add(field, `$.values[${index}].${field}`),
+            ),
+        );
+
+        mutation.conflictFields?.forEach((field, index) =>
+            add(field, `$.conflictFields[${index}]`),
+        );
+    }
+
+    if (mutation.action === "update") {
+        Object.keys(mutation.values ?? {}).forEach((field) =>
+            add(field, `$.values.${field}`),
+        );
+    }
+
+    if (mutation.action !== "insert" && mutation.filter) {
+        collectExpressionFields(mutation.filter, "$.filter", references);
+    }
+
+    mutation.returning?.forEach((field, index) =>
+        add(field, `$.returning[${index}]`),
+    );
+
+    return references;
+}
 
 export function collectFieldReferences(
     query: NqpQuery,

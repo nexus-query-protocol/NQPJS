@@ -1,4 +1,4 @@
-import type { NqpExpression, NqpQuery } from "../types/core";
+import type { NqpExpression, NqpQuery } from "../types/core.js";
 
 export interface ValidationResult {
     valid: boolean;

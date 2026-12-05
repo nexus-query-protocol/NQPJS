@@ -9,9 +9,13 @@ export interface PostgreSqlCatalogClient {
     ): Promise<{ rows: Row[] }>;
 }
 
+export type PostgreSqlMutationAction = "insert" | "update" | "delete";
+
 export interface PostgreSqlSourceDefinition {
     schema?: string;
     object: string;
+    /** Mutations allowed on this source. Omitted means read-only. */
+    mutations?: PostgreSqlMutationAction[];
 }
 
 export interface PostgreSqlSourceCatalogOptions {

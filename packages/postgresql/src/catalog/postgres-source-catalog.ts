@@ -1,5 +1,6 @@
 import type {
     NqpFieldMetadata,
+    NqpMutation,
     NqpQuery,
 } from "@nexus-query/core";
 import { NqpProtocolError } from "@nexus-query/node";
@@ -7,11 +8,15 @@ import { NqpProtocolError } from "@nexus-query/node";
 import {
     parsePostgreSqlSource,
 } from "../identifiers/postgres-identifier.js";
-import { collectFieldReferences } from "./field-references.js";
+import {
+    collectFieldReferences,
+    collectMutationFieldReferences,
+} from "./field-references.js";
 import type {
     CachedMetadata,
     PostgreSqlCatalogClient,
     PostgreSqlCatalogRow,
+    PostgreSqlMutationAction,
     PostgreSqlResourceMetadata,
     PostgreSqlSourceCatalogOptions,
 } from "./catalog-types.js";
@@ -33,6 +38,10 @@ export class PostgreSqlSourceCatalog {
         [schema: string, object: string]
     >();
     private readonly cache = new Map<string, CachedMetadata>();
+    private readonly mutationPermissions = new Map<
+        string,
+        ReadonlySet<PostgreSqlMutationAction>
+    >();
 
     constructor(
         private readonly options: PostgreSqlSourceCatalogOptions,
@@ -58,7 +67,73 @@ export class PostgreSqlSourceCatalog {
                     this.defaultSchema,
                 ),
             );
+
+            if (typeof definition !== "string" && definition.mutations?.length) {
+                this.mutationPermissions.set(
+                    sourceName,
+                    new Set(definition.mutations),
+                );
+            }
         }
+    }
+
+    /** Mutation actions enabled for a source; empty when read-only or unknown. */
+    allowedMutations(sourceName: string): PostgreSqlMutationAction[] {
+        return [...(this.mutationPermissions.get(sourceName) ?? [])];
+    }
+
+    /** Whether any configured source allows the given mutation action. */
+    supportsMutation(action: PostgreSqlMutationAction): boolean {
+        return [...this.mutationPermissions.values()].some((actions) =>
+            actions.has(action),
+        );
+    }
+
+    async validateMutation(
+        sourceName: string,
+        mutation: NqpMutation,
+    ): Promise<PostgreSqlResourceMetadata> {
+        if (!this.mutationPermissions.get(sourceName)?.has(mutation.action)) {
+            throw new NqpProtocolError(
+                "mutation.forbidden",
+                `Source '${sourceName}' does not allow ${mutation.action}`,
+                403,
+            );
+        }
+
+        const metadata = await this.metadataFor(sourceName);
+
+        if (
+            metadata.objectType === "view" &&
+            "limit" in mutation &&
+            mutation.limit !== undefined
+        ) {
+            throw new NqpProtocolError(
+                "mutation.limitUnsupported",
+                "limit is not supported on views",
+                400,
+            );
+        }
+
+        const fields = new Set(metadata.fields.map((field) => field.name));
+        const invalid = collectMutationFieldReferences(mutation).filter(
+            ({ field }) => !fields.has(field),
+        );
+
+        if (invalid.length) {
+            throw new NqpProtocolError(
+                "mutation.unknownField",
+                `Mutation references unknown field '${invalid[0].field}'`,
+                400,
+                invalid.map(({ field, path }) => ({
+                    code: "mutation.unknownField",
+                    message: `Unknown field '${field}'`,
+                    path,
+                })),
+            );
+        }
+
+        return metadata;
     }
 
     async metadataFor(

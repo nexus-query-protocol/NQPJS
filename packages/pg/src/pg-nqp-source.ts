@@ -1,9 +1,14 @@
 import type {
     NqpCapabilities,
+    NqpDelete,
+    NqpInsert,
+    NqpMutation,
+    NqpMutationResponse,
     NqpProviderCapabilities,
     NqpQuery,
     NqpResourceMetadata,
     NqpResponse,
+    NqpUpdate,
 } from "@nexus-query/core";
 
 import {
@@ -14,20 +19,43 @@ import {
 } from "@nexus-query/node";
 
 import {
+    DEFAULT_MAX_MUTATION_BATCH_SIZE,
+    DEFAULT_MAX_MUTATION_FIELDS,
     NqpPostgreSqlTranslator,
     PostgreSqlSourceCatalog,
+    assertMutationWithinLimits,
+    beginTransactionSql,
+    commitTransactionSql,
+    releaseSavepointSql,
+    rollbackToSavepointSql,
+    rollbackTransactionSql,
+    savepointSql,
     type PostgreSqlSourceDefinition,
+    type SqlFragment,
 } from "@nexus-query/postgresql";
 
-import { mapPostgreSqlError } from "./errors/postgres-error.js";
+import {
+    mapPostgreSqlError,
+    mapPostgreSqlMutationError,
+} from "./errors/postgres-error.js";
 import { executeWithSignal } from "./execution/execute-with-signal.js";
 import type {
     PgNqpSourceOptions,
+    PgQueryable,
     PgQueryConfig,
+    PgQueryResult,
 } from "./types/pg-client.js";
 
 interface CountRow extends Record<string, unknown> {
     total_count: string | number;
+}
+
+function isQueryable(value: unknown): value is PgQueryable {
+    return (
+        typeof value === "object" &&
+        value !== null &&
+        typeof (value as PgQueryable).query === "function"
+    );
 }
 
 export class PgNqpSource<
@@ -35,9 +63,16 @@ export class PgNqpSource<
 > implements NqpQuerySource<T>, NqpNamedQuerySource<T> {
     private readonly schema: string;
     private readonly catalog: PostgreSqlSourceCatalog;
+    private savepointCounter = 0;
 
     constructor(private readonly options: PgNqpSourceOptions) {
         this.schema = options.defaultSchema ?? "public";
+
+        if (options.mutationIsolationLevel && !options.pool) {
+            throw new Error(
+                "PgNqpSource: mutationIsolationLevel requires a `pool` option",
+            );
+        }
 
         this.catalog = new PostgreSqlSourceCatalog({
             client: {
@@ -129,6 +164,57 @@ export class PgNqpSource<
         }
     }
 
+    async insert(
+        mutation: NqpInsert,
+        context?: NqpExecutionContext,
+    ): Promise<NqpMutationResponse<T>> {
+        return this.insertFor(mutation.resource, mutation, context);
+    }
+
+    async update(
+        mutation: NqpUpdate,
+        context?: NqpExecutionContext,
+    ): Promise<NqpMutationResponse<T>> {
+        return this.updateFor(mutation.resource, mutation, context);
+    }
+
+    async delete(
+        mutation: NqpDelete,
+        context?: NqpExecutionContext,
+    ): Promise<NqpMutationResponse<T>> {
+        return this.deleteFor(mutation.resource, mutation, context);
+    }
+
+    async insertFor(
+        sourceName: string,
+        mutation: NqpInsert,
+        context?: NqpExecutionContext,
+    ): Promise<NqpMutationResponse<T>> {
+        return this.mutate(sourceName, mutation, context, (translator, source) =>
+            translator.translateInsert(mutation, source, this.schema),
+        );
+    }
+
+    async updateFor(
+        sourceName: string,
+        mutation: NqpUpdate,
+        context?: NqpExecutionContext,
+    ): Promise<NqpMutationResponse<T>> {
+        return this.mutate(sourceName, mutation, context, (translator, source) =>
+            translator.translateUpdate(mutation, source, this.schema),
+        );
+    }
+
+    async deleteFor(
+        sourceName: string,
+        mutation: NqpDelete,
+        context?: NqpExecutionContext,
+    ): Promise<NqpMutationResponse<T>> {
+        return this.mutate(sourceName, mutation, context, (translator, source) =>
+            translator.translateDelete(mutation, source, this.schema),
+        );
+    }
+
     async metadata(
         _context?: NqpExecutionContext,
     ): Promise<NqpResourceMetadata> {
@@ -178,11 +264,157 @@ export class PgNqpSource<
             supportsBatch: false,
             supportsSubscriptions: false,
             supportsFederation: false,
+            supportsInsert: this.catalog.supportsMutation("insert"),
+            supportsUpdate: this.catalog.supportsMutation("update"),
+            supportsDelete: this.catalog.supportsMutation("delete"),
+            supportedConflictStrategies: ["error", "ignore", "update"],
+            supportsTransactions: true,
+            supportsBatchMutations: true,
+            supportsReturningClause: true,
+            maxMutationBatchSize: this.maxMutationBatchSize,
+            maxMutationFields: this.maxMutationFields,
         };
     }
 
     invalidateMetadata(sourceName?: string): void {
         this.catalog.invalidate(sourceName);
+    }
+
+    private get maxMutationBatchSize(): number {
+        return this.options.maxMutationBatchSize ?? DEFAULT_MAX_MUTATION_BATCH_SIZE;
+    }
+
+    private get maxMutationFields(): number {
+        return this.options.maxMutationFields ?? DEFAULT_MAX_MUTATION_FIELDS;
+    }
+
+    private async mutate(
+        sourceName: string,
+        mutation: NqpMutation,
+        context: NqpExecutionContext | undefined,
+        translate: (
+            translator: NqpPostgreSqlTranslator,
+            physicalSource: string,
+        ) => SqlFragment,
+    ): Promise<NqpMutationResponse<T>> {
+        this.validateMutationLimits(mutation);
+
+        // A write cannot be abandoned once sent, so the signal is only honoured
+        // before execution (unlike SELECT, which stops waiting).
+        if (context?.signal?.aborted) {
+            throw new NqpProtocolError(
+                "query.cancelled",
+                "PostgreSQL mutation was cancelled",
+                408,
+            );
+        }
+
+        try {
+            const metadata = await this.catalog.validateMutation(
+                sourceName,
+                mutation,
+            );
+
+            const fragment = translate(
+                new NqpPostgreSqlTranslator({
+                    allowUnfilteredUpdate: this.options.allowUnfilteredUpdate,
+                    allowUnfilteredDelete: this.options.allowUnfilteredDelete,
+                }),
+                `${metadata.schema}.${metadata.object}`,
+            );
+
+            const result = await this.runMutation(fragment, context);
+
+            return {
+                version: mutation.version ?? "1.0",
+                action: mutation.action,
+                rowsAffected: result.rowCount ?? result.rows.length,
+                data: result.rows as unknown as T[],
+            };
+        } catch (error) {
+            throw mapPostgreSqlMutationError(error);
+        }
+    }
+
+    private validateMutationLimits(mutation: NqpMutation): void {
+        assertMutationWithinLimits(mutation, this.options);
+    }
+
+    private async runMutation(
+        fragment: SqlFragment,
+        context?: NqpExecutionContext,
+    ): Promise<PgQueryResult<Record<string, unknown>>> {
+        const config = this.queryConfig(fragment.text, fragment.params);
+
+        if (context?.transaction !== undefined) {
+            if (!isQueryable(context.transaction)) {
+                throw new NqpProtocolError(
+                    "transaction.invalid",
+                    "context.transaction must be a PostgreSQL connection",
+                    400,
+                );
+            }
+
+            return this.inSavepoint(context.transaction, config);
+        }
+
+        if (this.options.mutationIsolationLevel) {
+            return this.inTransaction(config);
+        }
+
+        // A single INSERT/UPDATE/DELETE is already atomic.
+        return this.options.client.query(config);
+    }
+
+    // The caller owns the transaction; a savepoint keeps a failed mutation
+    // from aborting it.
+    private async inSavepoint(
+        connection: PgQueryable,
+        config: PgQueryConfig,
+    ): Promise<PgQueryResult<Record<string, unknown>>> {
+        const name = `nqp_sp_${++this.savepointCounter}`;
+        const run = (fragment: SqlFragment) =>
+            connection.query(this.queryConfig(fragment.text, fragment.params));
+
+        await run(savepointSql(name));
+
+        try {
+            const result = await connection.query(config);
+            await run(releaseSavepointSql(name));
+            return result;
+        } catch (error) {
+            await run(rollbackToSavepointSql(name)).catch(() => undefined);
+            await run(releaseSavepointSql(name)).catch(() => undefined);
+            throw error;
+        }
+    }
+
+    private async inTransaction(
+        config: PgQueryConfig,
+    ): Promise<PgQueryResult<Record<string, unknown>>> {
+        const connection = await this.options.pool!.connect();
+        const run = (fragment: SqlFragment) =>
+            connection.query(this.queryConfig(fragment.text, fragment.params));
+        let discard = false;
+
+        try {
+            await run(
+                beginTransactionSql({
+                    isolationLevel: this.options.mutationIsolationLevel,
+                }),
+            );
+            const result = await connection.query(config);
+            await run(commitTransactionSql());
+            return result;
+        } catch (error) {
+            await run(rollbackTransactionSql()).catch(() => {
+                // The connection state is unknown; destroy it instead of reusing it.
+                discard = true;
+            });
+            throw error;
+        } finally {
+            connection.release(discard ? new Error("rollback failed") : undefined);
+        }
     }
 
     private validateLimits(query: NqpQuery): void {

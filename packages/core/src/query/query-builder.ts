@@ -2,7 +2,7 @@ import type {
     NqpAggregateFunction,
     NqpExpression,
     NqpQuery
-} from "../types/core";
+} from "../types/core.js";
 
 /** Fluent, strongly typed builder for NQP query documents. */
 export class NqpQueryBuilder<T extends object = Record<string, unknown>> {

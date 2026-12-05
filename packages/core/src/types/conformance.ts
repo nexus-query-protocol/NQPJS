@@ -1,7 +1,7 @@
 import type {
     NqpProviderCapabilities,
     NqpQuery
-} from "./core";
+} from "./core.js";
 
 export type NqpConformanceCategory =
     | "valid"

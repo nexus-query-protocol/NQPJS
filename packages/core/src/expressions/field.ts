@@ -1,4 +1,4 @@
-import type { NqpExpression, NqpFieldValue } from "../types/core";
+import type { NqpExpression, NqpFieldValue } from "../types/core.js";
 
 /** Fluent expression builder for a single field. */
 export class NqpField {

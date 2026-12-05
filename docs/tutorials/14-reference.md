@@ -11,6 +11,13 @@ GET  /api/pg/{sourceName}/metadata
 GET  /api/pg/$capabilities
 ```
 
+Mutations (only when the plugin is registered with `mutations: true`):
+
+```http
+POST /api/nqp/{insert|update|delete}                 # generic service, resource in the body
+POST /api/pg/{sourceName}/{insert|update|delete}     # named source
+```
+
 ## Query operators
 
 ```text
@@ -65,6 +72,38 @@ query<T>()
   .count()
   .build();
 ```
+
+## Mutation builders
+
+```ts
+insert<T>(resource).values(row | rows).conflictStrategy("update", ...fields).returning(...).build();
+update<T>(resource).where(expr).values(changes).limit(n).returning(...).build();
+deleteFrom<T>(resource).where(expr).limit(n).returning(...).build();   // also exported as `delete`
+```
+
+## Mutation capabilities
+
+```text
+supportsInsert supportsUpdate supportsDelete          (opt-in, default false)
+supportedConflictStrategies  error | ignore | update
+supportsReturningClause supportsTransactions supportsBatchMutations
+maxMutationBatchSize maxMutationFields
+```
+
+Providers: `pg` and `prisma` report an action only if a configured source lists it in `mutations`.
+
+## Mutation error codes
+
+```text
+400 validation.invalidMutation  validation.resourceMismatch  mutation.unknownField
+    mutation.filterRequired     mutation.invalidValue        mutation.batchTooLarge
+403 mutation.forbidden
+409 mutation.constraintViolation (details.kind)  mutation.retryable
+415 request.unsupportedMediaType
+501 mutation.unsupported
+```
+
+Full table: [specifications/mutations.md](../specifications/mutations.md).
 
 ## CLI
 

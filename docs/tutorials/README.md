@@ -32,5 +32,6 @@ The implementation deliberately has **no Express, Fastify or NestJS dependency i
 12. [Testing and conformance](12-testing.md)
 13. [Production architecture](13-production.md)
 14. [API/reference cheat sheet](14-reference.md)
+15. [Mutations: INSERT, UPDATE and DELETE](15-mutations.md)
 
 Recommended path: 01 → 08 before adopting the advanced features in 09–13.

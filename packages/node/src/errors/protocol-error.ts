@@ -9,3 +9,12 @@ export class NqpProtocolError extends Error {
         this.name = "NqpProtocolError";
     }
 }
+
+/** Error codes raised for mutation requests. */
+export const NqpMutationErrorCodes = {
+    invalid: "validation.invalidMutation",
+    resourceMismatch: "validation.resourceMismatch",
+    unsupported: "mutation.unsupported",
+    forbidden: "mutation.forbidden",
+    constraintViolation: "mutation.constraintViolation",
+} as const;

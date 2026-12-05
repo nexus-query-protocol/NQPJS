@@ -1,4 +1,4 @@
-import type { NqpQuery } from "../types/core";
+import type { NqpQuery } from "../types/core.js";
 
 export interface NqpQueryCostEstimate {
     score: number;

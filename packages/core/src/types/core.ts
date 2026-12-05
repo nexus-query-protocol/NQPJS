@@ -132,6 +132,27 @@ export interface NqpProviderCapabilities {
     supportsBatch?: boolean;
     supportsSubscriptions?: boolean;
     supportsFederation?: boolean;
+
+    // Mutation support flags
+    supportsInsert?: boolean;
+    supportsUpdate?: boolean;
+    supportsDelete?: boolean;
+
+    // Conflict resolution strategies supported
+    supportedConflictStrategies?: Array<"error" | "ignore" | "update">;
+
+    // Transaction support
+    supportsTransactions?: boolean;
+
+    // Batch mutations
+    supportsBatchMutations?: boolean;
+
+    // Change tracking / RETURNING clause
+    supportsReturningClause?: boolean;
+
+    // Maximum constraints
+    maxMutationBatchSize?: number;
+    maxMutationFields?: number;
 }
 
 export interface NqpQueryPlan {

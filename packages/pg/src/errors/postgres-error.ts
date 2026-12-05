@@ -1,4 +1,5 @@
 import { NqpProtocolError } from "@nexus-query/node";
+import { mutationErrorForSqlState } from "@nexus-query/postgresql";
 
 interface PostgreSqlErrorLike {
     code?: string;
@@ -42,5 +43,18 @@ export function mapPostgreSqlError(error: unknown): NqpProtocolError {
         "provider.queryFailed",
         "PostgreSQL query execution failed",
         500,
+    );
+}
+
+/**
+ * Maps mutation-specific SQLSTATEs, then falls back to `mapPostgreSqlError`.
+ * Messages are generic on purpose: PostgreSQL's `detail` text echoes row values.
+ */
+export function mapPostgreSqlMutationError(error: unknown): NqpProtocolError {
+    if (error instanceof NqpProtocolError) return error;
+
+    return (
+        mutationErrorForSqlState((error as PostgreSqlErrorLike | undefined)?.code) ??
+        mapPostgreSqlError(error)
     );
 }

@@ -1,4 +1,5 @@
 export * from "./types/prisma-options.js";
+export * from "./errors/prisma-error.js";
 export * from "./prisma-nqp-source.js";
 export * from "./query/with-postgresql-source.js";
 

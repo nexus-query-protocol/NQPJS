@@ -3,6 +3,7 @@ import type {
     NqpProviderCapabilities,
     NqpQuery
 } from "../types/core.js";
+import type { NqpMutation } from "../types/mutations.js";
 
 export const nqpCoreProviderCapabilities: NqpProviderCapabilities = {
     comparisonOperators: [
@@ -21,7 +22,12 @@ export const nqpCoreProviderCapabilities: NqpProviderCapabilities = {
     supportsCursorPagination: false,
     supportsBatch: false,
     supportsSubscriptions: false,
-    supportsFederation: false
+    supportsFederation: false,
+
+    // Mutations are opt-in: providers must explicitly declare support.
+    supportsInsert: false,
+    supportsUpdate: false,
+    supportsDelete: false
 };
 
 export function unsupportedQueryCapabilities(
@@ -117,4 +123,71 @@ function collectUnsupportedOperators(
     ) {
         unsupported.push(`provider does not support operator ${operator}`);
     }
+}
+
+/**
+ * Check if a mutation is supported by the provider.
+ * Returns array of unsupported features, empty if fully supported.
+ */
+export function unsupportedMutationCapabilities(
+    mutation: NqpMutation,
+    capabilities: NqpProviderCapabilities
+): string[] {
+    const unsupported: string[] = [];
+    const action = mutation.action;
+
+    switch (action) {
+        case "insert":
+            if (!capabilities.supportsInsert) {
+                unsupported.push("provider does not support INSERT mutations");
+            }
+            if ((mutation as any).returning && !capabilities.supportsReturningClause) {
+                unsupported.push("provider does not support RETURNING clause");
+            }
+            if ((mutation as any).conflictStrategy) {
+                const strategy = (mutation as any).conflictStrategy;
+                const supported = capabilities.supportedConflictStrategies ?? ["error"];
+                if (!supported.includes(strategy)) {
+                    unsupported.push(
+                        `provider does not support conflict strategy "${strategy}". ` +
+                        `Supported: ${supported.join(", ")}`
+                    );
+                }
+            }
+            break;
+
+        case "update":
+            if (!capabilities.supportsUpdate) {
+                unsupported.push("provider does not support UPDATE mutations");
+            }
+            if ((mutation as any).filter) {
+                collectUnsupportedOperators(
+                    (mutation as any).filter,
+                    capabilities,
+                    unsupported
+                );
+            }
+            if ((mutation as any).returning && !capabilities.supportsReturningClause) {
+                unsupported.push("provider does not support RETURNING clause");
+            }
+            break;
+
+        case "delete":
+            if (!capabilities.supportsDelete) {
+                unsupported.push("provider does not support DELETE mutations");
+            }
+            if ((mutation as any).filter) {
+                collectUnsupportedOperators(
+                    (mutation as any).filter,
+                    capabilities,
+                    unsupported
+                );
+            }
+            if ((mutation as any).returning && !capabilities.supportsReturningClause) {
+                unsupported.push("provider does not support RETURNING clause");
+            }
+            break;
+    }
+
+    return [...new Set(unsupported)];
 }

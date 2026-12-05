@@ -2,15 +2,18 @@
 export * from "./types/core.js";
 export * from "./types/conformance.js";
 export * from "./types/operations.js";
+export * from "./types/mutations.js";
 
 // Expression construction
 export * from "./expressions/field.js";
 
 // Query construction
 export * from "./query/query-builder.js";
+export * from "./query/mutation-builder.js";
 
 // Validation and security
 export * from "./validation/query-validator.js";
+export * from "./validation/mutation-validator.js";
 export * from "./security/ai-constraints.js";
 
 // Serialization and planning

@@ -1,5 +1,5 @@
-import type { NqpQuery } from "./core";
-import type { NqpQueryCostEstimate } from "../planning/query-cost";
+import type { NqpQuery } from "./core.js";
+import type { NqpQueryCostEstimate } from "../planning/query-cost.js";
 
 export interface NqpBatchRequest {
     queries: NqpQuery[];
