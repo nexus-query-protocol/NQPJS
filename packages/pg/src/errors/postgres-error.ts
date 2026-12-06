@@ -1,4 +1,4 @@
-import { NqpProtocolError } from "@nqp/node";
+import { NqpProtocolError, isNqpProtocolError } from "@nqp/node";
 import { mutationErrorForSqlState } from "@nqp/postgresql";
 
 interface PostgreSqlErrorLike {
@@ -8,7 +8,7 @@ interface PostgreSqlErrorLike {
 }
 
 export function mapPostgreSqlError(error: unknown): NqpProtocolError {
-    if (error instanceof NqpProtocolError) return error;
+    if (isNqpProtocolError(error)) return error;
 
     const databaseError = error as PostgreSqlErrorLike;
 
@@ -51,7 +51,7 @@ export function mapPostgreSqlError(error: unknown): NqpProtocolError {
  * Messages are generic on purpose: PostgreSQL's `detail` text echoes row values.
  */
 export function mapPostgreSqlMutationError(error: unknown): NqpProtocolError {
-    if (error instanceof NqpProtocolError) return error;
+    if (isNqpProtocolError(error)) return error;
 
     return (
         mutationErrorForSqlState((error as PostgreSqlErrorLike | undefined)?.code) ??

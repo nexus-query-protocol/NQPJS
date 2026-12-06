@@ -1,44 +1,41 @@
-# NQP Prisma Adapter
+# @nqp/prisma
 
-## Source structure
+[Prisma](https://www.prisma.io) raw SQL execution adapter for the Nexus Query Protocol (NQP) and PostgreSQL. It uses the shared `@nqp/postgresql` translator, with parameterized SQL and an allow-list of sources.
 
-- `types/prisma-options.ts` — Prisma raw-client interface and adapter options.
-- `prisma-nqp-source.ts` — `PrismaNqpSource` implementation.
-- `query/with-postgresql-source.ts` — helper for associating a source name with an NQP query.
-- `index.ts` — public exports, including the PostgreSQL translator/catalog exports.
+## Requirements
 
-## Public imports
+- Node.js 20 or later. The package is ESM-only.
+- `@prisma/client` 5 or later, installed as a peer dependency, connected to PostgreSQL.
 
-```ts
-import {
-    PrismaNqpSource,
-    withPostgreSqlSource,
-    type PrismaRawClient,
-    type PrismaNqpOptions,
-    NqpPostgreSqlTranslator,
-    PostgreSqlSourceCatalog,
-    parsePostgreSqlSource,
-    quoteIdentifier,
-    type PostgreSqlResourceMetadata,
-    type PostgreSqlSourceDefinition,
-    type SqlFragment,
-} from "@nqp/prisma";
+## Install
+
+```sh
+npm install @nqp/prisma @nqp/node @nqp/core @prisma/client
 ```
 
-Relative imports use `.js` extensions for Node.js ESM projects using
-TypeScript `moduleResolution: "NodeNext"`.
+## Usage
 
-## Change scope
+```ts
+import { PrismaClient } from "@prisma/client";
+import { NqpNamedQueryService } from "@nqp/node";
+import { PrismaNqpSource } from "@nqp/prisma";
 
-The supplied code has been split into related modules and formatted.
-No intended changes have been made to query execution, source resolution,
-metadata handling, provider capabilities, or the `withPostgreSqlSource`
-helper.
+const prisma = new PrismaClient();
 
-The original imports `NqpCapabilities` and `NqpFieldMetadata` are retained
-in the provider module, although they are not referenced in the supplied
-implementation. The `restrictToDefaultSchema` option and `_ctx` parameter
-are also retained as supplied.
+const source = new PrismaNqpSource({
+  client: prisma,
+  maxPageSize: 100,
+  sources: {
+    customers: "public.customers",
+    orders: { schema: "public", object: "orders", mutations: ["insert"] },
+  },
+});
 
-The archive does not include `package.json` or `tsconfig.json`; use the
-configuration from the existing workspace.
+const service = new NqpNamedQueryService(source);
+```
+
+Only the listed sources are reachable, and mutations are available only for sources that opt in. Set `mutationIsolationLevel` to run each mutation in an interactive transaction.
+
+## Documentation
+
+See the [Prisma tutorial](https://github.com/nexus-query-protocol/NQPJS/blob/main/docs/tutorials/05-prisma-postgresql.md) and the [tutorial index](https://github.com/nexus-query-protocol/NQPJS/tree/main/docs/tutorials).
