@@ -17,7 +17,7 @@ TypeScript and other languages can share the same test vectors.
 Run the suite from the repository root:
 
 ```bash
-npm run conformance
+pnpm run conformance
 ```
 
 The command exits with `0` when every manifest entry passes, `2` when a case fails, and `1` when the suite cannot be loaded. `@nqp/core` exports `evaluateConformanceCase` for custom runners, while `@nqp/node` exports `runNamedSourceConformance` for named database adapters.

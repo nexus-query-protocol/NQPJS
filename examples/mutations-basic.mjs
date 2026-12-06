@@ -1,5 +1,5 @@
 // Mutations end to end: builders -> service -> pg provider -> SQL, then the same over HTTP.
-// Run from the repository root after `npm run build`:  node examples/mutations-basic.mjs
+// Run from the repository root after `pnpm run build`:  node examples/mutations-basic.mjs
 //
 // The "database" below only logs SQL so the example runs anywhere. For a real
 // database replace `client` with:  new Pool({ host, user, password, database })  (from "pg")

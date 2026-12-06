@@ -15,7 +15,8 @@
 |-------|----------|-----|
 | Version and tag | First release `1.0.0-beta.0` under the `next` dist-tag; promote to `1.0.0` on `latest` after the gate in step 5 | The mutation paths are verified only against fakes and PGlite, never a real PostgreSQL, pool or Prisma client. `1.0.0` on `latest` is a semver promise |
 | Versioning | Lockstep versions for the seven server packages, managed with Changesets (`fixed` group) | No hand-bumping of seven packages; changelogs; publish in dependency order |
-| Internal dependencies | Replace exact `1.0.0` pins with `^` ranges; replace `workspace:*` in `cli` | Exact pins cause duplicate installs once one package is patched; npm cannot install or publish `workspace:*` |
+| Package manager | Use the pnpm version pinned in the root `package.json`, with `pnpm-lock.yaml` | Consistent workspace installs, builds and packaging |
+| Internal dependencies | Use `workspace:^` for internal packages | pnpm links workspace packages locally and rewrites these to version ranges when packing or publishing |
 | Error identity | Replace `instanceof NqpProtocolError` in `pg`, `prisma` and `fastify` with a `Symbol.for(...)` brand check | With two copies of `@nqp/node`, `instanceof` fails and every mapped error silently becomes a 500 |
 | Module format | ESM-only, `engines.node >=20`, stated in each README | Everything is already ESM |
 | Access and security | `publishConfig.access: "public"`, 2FA enforced on the org, releases from CI only with `--provenance`, prefer npm trusted publishing (OIDC) over a long-lived token | Provenance needs a public GitHub repo and a matching `repository` field |
@@ -24,12 +25,10 @@
 
 **Server repo**
 
-- `packages/cli` depends on `@nqp/core` as `workspace:*` (npm cannot install or publish it).
 - The CLI entry (`packages/cli/src/index.ts`) has no `#!/usr/bin/env node`, so the `nqp` command fails on macOS and Linux.
 - No package has `repository` (with `directory`), `homepage`, `bugs`, `engines` or `publishConfig`.
 - `deprecated_index.*` is shipped in six tarballs (unreachable through `exports`, but dead weight). Source maps point at `src` files that are not shipped: exclude the former and drop or embed the latter.
 - `packages/pg/README.md` and `packages/prisma/README.md` are internal file-layout notes; rewrite them as user documentation (install, usage, ESM-only, peer dependencies).
-- `npm run build` fails on a fresh checkout because `cli` builds before `core`; the root build must build `core` first.
 - No CI.
 
 **Client repo**
@@ -38,16 +37,19 @@
 
 ## Rollout
 
-1. **Prepare.** One commit with the fixes above: metadata, `cli` dependency, shebang, `^` ranges, brand check, tarball contents, READMEs, root build order, Changesets config.
-2. **CI.** Workflow that builds, tests and runs `npm run conformance` on every push and pull request. A separate release workflow publishes with provenance.
+1. **Prepare.** Fix the blockers above: metadata, shebang, brand check, tarball contents, READMEs and Changesets config. Maintain lockstep versions and verify the resulting internal version ranges, especially for prereleases.
+2. **CI.** Install with `pnpm install --frozen-lockfile`, then build, test and run `pnpm run conformance` on every push and pull request. A separate release workflow publishes with provenance.
 3. **Verify the tarballs.**
-   - `npm pack` all seven.
+   - Build, then run `pnpm --filter "@nqp/*" -r pack --dry-run` to inspect all seven package contents. Omit `--dry-run` to create tarballs for installation testing. The filter excludes the private workspace root.
+   - Inspect the packed `package.json` files to verify that internal dependencies are ordinary version ranges, not `workspace:` references.
    - Install them into a clean temporary project and import every package.
    - Run the `nqp` CLI.
-   - Run `npm publish --dry-run`.
+   - Run `pnpm -r publish --dry-run --tag next --access public` in the release environment.
 4. **Publish `1.0.0-beta.0` with `--tag next`.** Smoke-test installing it from the registry in a clean project.
 5. **Gate for `latest`.** Add a mutation counterpart to the live-PostgreSQL integration test (`NQP_PG_INTEGRATION=1`) and run it against a real database, including a real connection pool. Also test the Prisma adapter against a real `PrismaClient`.
 6. **Promote** to `1.0.0` on `latest` and publish the client in its final form.
+
+Use pnpm, not `npm pack` or `npm publish`, to package workspace manifests: pnpm rewrites `workspace:` dependencies in the archive. The packages' `files` entries include `dist`, README and license; their `prepack` scripts build the package. Check source maps and generated files in the archives before release.
 
 An npm mistake is hard to undo: `npm unpublish` is limited after 72 hours, and the usual fix is a new version plus `npm deprecate`. That is why steps 3 and 5 come before `latest`.
 

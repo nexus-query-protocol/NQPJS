@@ -38,9 +38,8 @@ nqp conformance --directory ./conformance
 
 ```bash
 pnpm install
-pnpm --filter @nqp/cli typecheck
-pnpm --filter @nqp/cli build
-pnpm --filter @nqp/cli dev
+pnpm --filter @nqp/cli... run build
+pnpm --filter @nqp/cli test
 ```
 
 The package expects `@nqp/core` to be available in the same pnpm workspace.

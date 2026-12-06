@@ -35,12 +35,14 @@ npm install -D @nqp/cli
 
 ## Source checkout
 
+Use the pnpm version specified in the root `package.json`:
+
 ```bash
-npm install
-npm run build
+pnpm install --frozen-lockfile
+pnpm run build
 ```
 
-The repository is an npm workspace. Build order is handled by the workspace package scripts.
+The repository is a pnpm workspace. The build runs packages in dependency order.
 
 ## TypeScript configuration
 

@@ -26,7 +26,7 @@ The shared `conformance/` directory contains protocol vectors. A query can be pr
 Run all manifest cases with the CLI:
 
 ```bash
-npm run conformance
+pnpm run conformance
 # or
 nqp conformance --directory ./conformance
 ```
