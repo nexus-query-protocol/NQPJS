@@ -8,4 +8,5 @@ NQP is a POST-based, JSON query protocol built around structured query documents
 - [Architecture overview](docs/architecture/overview.md) and [Node.js edition](docs/architecture/nodejs-edition.md)
 - [Mutation specifications](docs/architecture/specifications/mutations.md)
 - [Development roadmap](docs/development/ROADMAP.md), [phase notes](docs/development/phases/), [mutation implementation plan](docs/development/implementation-plan-mutations.md), and [npm publish plan](docs/development/npm-publish-plan.md)
+- [Contributor Copilot workflow](docs/development/copilot-workflow.md)
 - [Protocol specifications](specification/) and [conformance cases](conformance/)
