@@ -1,4 +1,4 @@
-# 04 — Validation, Canonical JSON and Planning
+# 03 — Validation, Canonical JSON and Planning
 
 ## Validation
 

@@ -1,4 +1,4 @@
-# 10 — Advanced Capabilities
+# 09 — Advanced Capabilities
 
 ## Cursor/keyset pagination
 

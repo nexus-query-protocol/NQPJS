@@ -1,4 +1,4 @@
-# 05 — Framework-Agnostic Node.js Server
+# 04 — Framework-Agnostic Node.js Server
 
 NQP's runtime does not require Fastify. Implement `NqpQuerySource` for any framework/database.
 

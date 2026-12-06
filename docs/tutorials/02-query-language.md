@@ -1,4 +1,4 @@
-# 03 — Query Language
+# 02 — Query Language
 
 ## Basic query
 

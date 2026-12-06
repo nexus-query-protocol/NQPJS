@@ -1,4 +1,4 @@
-# 07 — Fastify Adapter
+# 06 — Fastify Adapter
 
 Install:
 

@@ -1,4 +1,4 @@
-# 15 — Mutations: INSERT, UPDATE and DELETE
+# 14 — Mutations: INSERT, UPDATE and DELETE
 
 Mutations use the same pipeline as queries: validation → authorization → capability check → provider → parameterized SQL. Everything is **opt-in**, so existing read-only setups are unchanged.
 
@@ -62,7 +62,7 @@ POST /api/pg/customers/delete     → 200
 Content-Type: application/nqp+json   (or application/json)
 ```
 
-Mutation routes are not registered without `mutations: true`. Authentication stays your application's job; authorize writes with `postgreSqlOptions.security` (see [09](09-security.md)).
+Mutation routes are not registered without `mutations: true`. Authentication stays your application's job; authorize writes with `postgreSqlOptions.security` (see [08](08-security.md)).
 
 ## 5. Transactions
 
@@ -93,4 +93,4 @@ Or set `mutationIsolationLevel: "serializable"` (with `pool`) to wrap each mutat
 | 409 `mutation.retryable` | Deadlock or serialization failure: retry the whole mutation. |
 | 415 | Send `application/json` or `application/nqp+json`. |
 
-`limit` on UPDATE/DELETE picks arbitrary rows (no ordering) and is not available on views. `bigint` columns come back from Prisma as `BigInt`; avoid returning them over JSON. The full list of codes is in [specifications/mutations.md](../specifications/mutations.md); a runnable end-to-end example is [examples/mutations-basic.mjs](../../examples/mutations-basic.mjs).
+`limit` on UPDATE/DELETE picks arbitrary rows (no ordering) and is not available on views. `bigint` columns come back from Prisma as `BigInt`; avoid returning them over JSON. The full list of codes is in [specifications/mutations.md](../architecture/specifications/mutations.md); a runnable end-to-end example is [examples/mutations-basic.mjs](../../examples/mutations-basic.mjs).

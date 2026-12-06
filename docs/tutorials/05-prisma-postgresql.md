@@ -1,4 +1,4 @@
-# 06 — Prisma / PostgreSQL
+# 05 — Prisma / PostgreSQL
 
 The .NET EF Core integration is replaced by `@nqp/prisma` in the Node.js implementation.
 

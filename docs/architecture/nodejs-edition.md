@@ -14,4 +14,4 @@ The Node.js edition is the active implementation in this repository. It is TypeS
 
 The original .NET implementation remains useful as a protocol/reference implementation, but this edition replaces its EF Core integration with Prisma.
 
-For the complete guide see `docs/tutorials/README.md`.
+For the complete guide see `docs/tutorials/README.md`. Architecture details: [overview.md](overview.md).

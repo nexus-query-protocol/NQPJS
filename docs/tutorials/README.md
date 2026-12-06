@@ -18,20 +18,21 @@ The implementation deliberately has **no Express, Fastify or NestJS dependency i
 
 ## Tutorial groups
 
-1. [Architecture](01-architecture.md)
-2. [Installation and workspace setup](02-installation.md)
-3. [Core query language](03-query-language.md)
-4. [Validation, canonical JSON and planning](04-validation-planning.md)
-5. [Building a framework-agnostic server](05-node-server.md)
-6. [Prisma/PostgreSQL](06-prisma-postgresql.md)
-7. [Fastify adapter](07-fastify.md)
-8. [Clients and TypeScript builder](08-clients.md)
-9. [Security and AI constraints](09-security.md)
-10. [Advanced protocol capabilities](10-advanced.md)
-11. [CLI](11-cli.md)
-12. [Testing and conformance](12-testing.md)
-13. [Production architecture](13-production.md)
-14. [API/reference cheat sheet](14-reference.md)
-15. [Mutations: INSERT, UPDATE and DELETE](15-mutations.md)
+Background on the design: [Architecture overview](../architecture/overview.md).
 
-Recommended path: 01 → 08 before adopting the advanced features in 09–13.
+1. [Installation and workspace setup](01-installation.md)
+2. [Core query language](02-query-language.md)
+3. [Validation, canonical JSON and planning](03-validation-planning.md)
+4. [Building a framework-agnostic server](04-node-server.md)
+5. [Prisma/PostgreSQL](05-prisma-postgresql.md)
+6. [Fastify adapter](06-fastify.md)
+7. [Clients and TypeScript builder](07-clients.md)
+8. [Security and AI constraints](08-security.md)
+9. [Advanced protocol capabilities](09-advanced.md)
+10. [CLI](10-cli.md)
+11. [Testing and conformance](11-testing.md)
+12. [Production architecture](12-production.md)
+13. [API/reference cheat sheet](13-reference.md)
+14. [Mutations: INSERT, UPDATE and DELETE](14-mutations.md)
+
+Recommended path: 01 → 07 before adopting the advanced features in 08–12.

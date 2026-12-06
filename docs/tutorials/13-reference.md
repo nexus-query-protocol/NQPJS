@@ -1,4 +1,4 @@
-# 14 — Reference Cheat Sheet
+# 13 — Reference Cheat Sheet
 
 ## HTTP
 
@@ -103,7 +103,7 @@ Providers: `pg` and `prisma` report an action only if a configured source lists 
 501 mutation.unsupported
 ```
 
-Full table: [specifications/mutations.md](../specifications/mutations.md).
+Full table: [specifications/mutations.md](../architecture/specifications/mutations.md).
 
 ## CLI
 

@@ -59,7 +59,7 @@ Recommendation: publish the server packages first. Then decide whether the clien
 
 ## Open questions
 
-- Is the GitHub repository `mohamad-j/NQPJS` public? (Required for provenance.)
+- Is the GitHub repository `nexus-query-protocol/NQPJS` public? (Required for provenance.)
 - Publish the client as `@nqp/ts-*` now, or consolidate onto `@nqp/core` first?
 - Release trigger: pushing a version tag, or merging the Changesets "version packages" pull request?
 

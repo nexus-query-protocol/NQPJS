@@ -1,4 +1,4 @@
-# 13 — Production Architecture
+# 12 — Production Architecture
 
 Recommended deployment:
 

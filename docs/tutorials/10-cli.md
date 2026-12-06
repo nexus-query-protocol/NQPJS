@@ -1,4 +1,4 @@
-# 11 — CLI
+# 10 — CLI
 
 The CLI package is `@nqp/cli` and exposes `nqp`.
 

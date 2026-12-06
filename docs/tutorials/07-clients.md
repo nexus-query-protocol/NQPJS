@@ -1,4 +1,4 @@
-# 08 — Clients and TypeScript SDK
+# 07 — Clients and TypeScript SDK
 
 The Node.js version uses the same protocol document from browser, Node, mobile, CLI or another language.
 

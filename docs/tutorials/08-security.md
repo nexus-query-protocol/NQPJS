@@ -1,4 +1,4 @@
-# 09 — Security and AI Constraints
+# 08 — Security and AI Constraints
 
 Treat every query as untrusted input.
 

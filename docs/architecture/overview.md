@@ -1,4 +1,4 @@
-# 01 — Architecture
+# Architecture Overview
 
 NQP is a POST-based query protocol. A query is a JSON document rather than an OData-style URL query string.
 
