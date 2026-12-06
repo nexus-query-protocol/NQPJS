@@ -1,6 +1,21 @@
 {
     "name": "@nqp/prisma",
-    "version": "1.0.0",
+    "version": "1.0.0-beta.0",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/nexus-query-protocol/NQPJS.git",
+        "directory": "packages/prisma"
+    },
+    "homepage": "https://github.com/nexus-query-protocol/NQPJS/tree/main/packages/prisma#readme",
+    "bugs": {
+        "url": "https://github.com/nexus-query-protocol/NQPJS/issues"
+    },
+    "engines": {
+        "node": ">=20"
+    },
+    "publishConfig": {
+        "access": "public"
+    },
     "description": "Prisma raw SQL execution adapter for Nexus Query Protocol and PostgreSQL.",
     "license": "MIT",
     "keywords": [

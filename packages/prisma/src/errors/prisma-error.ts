@@ -1,4 +1,4 @@
-import { NqpProtocolError } from "@nqp/node";
+import { NqpProtocolError, isNqpProtocolError } from "@nqp/node";
 import { mutationErrorForSqlState } from "@nqp/postgresql";
 
 interface PrismaErrorLike {
@@ -15,7 +15,7 @@ const PRISMA_CODE = /^P\d{4}$/;
  * are never exposed because they can contain row values.
  */
 export function mapPrismaMutationError(error: unknown): NqpProtocolError {
-    if (error instanceof NqpProtocolError) return error;
+    if (isNqpProtocolError(error)) return error;
 
     const { code, meta } = (error ?? {}) as PrismaErrorLike;
 

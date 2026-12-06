@@ -1,6 +1,6 @@
 # npm Publish Plan — `@nqp` packages
 
-**Status:** plan, nothing published yet. The `nqp` npm organization exists and owns the `@nqp` scope, so the package names are reserved and there is no need to rush.
+**Status:** plan, nothing published yet. The `nqp` npm organization exists and owns the `@nqp` scope, so the package names are reserved and there is no need to rush. The server-repo blockers, CI and the release workflow are implemented (see [Releasing a package](#releasing-a-package)); the client repo and the `latest` gate are not.
 
 ## Scope
 
@@ -38,6 +38,17 @@
 **Client repo**
 
 - The tarballs contain `src` but no `dist` (the repo `.gitignore` excludes it and there is no `files` field), so they would be broken. Add `"files": ["dist"]` and a `prepack` build.
+
+## Releasing a package
+
+Implemented in `.github/workflows/ci.yml`, `.github/workflows/release.yml` and `scripts/resolve-release.mjs`.
+
+1. Set the package version (with Changesets: `pnpm changeset`, then `pnpm version-packages`) and merge to `main`. Changesets only manages versions and changelogs; it does not publish.
+2. Publish dependencies first (`core`, `node`, `postgresql`, then `pg`, `prisma`, `fastify`, `cli`).
+3. Create a GitHub release with tag `<package-dir>-v<version>`, for example `core-v1.0.0-beta.0`. Mark prerelease versions as a pre-release.
+4. The release workflow resolves the package from the tag, checks the version, registry state and internal dependencies, builds and tests it, then publishes only that package with provenance. It runs in the `npm-publish` GitHub environment, which should require approval.
+
+One-time setup on GitHub and npm (not done by the repository): create the `npm-publish` environment and add an `NPM_TOKEN_NQPJS` secret to it. Use a granular npm access token with read and write access to the `@nqp` packages in the `nqp` organization. The workflow passes it to `pnpm publish` as `NODE_AUTH_TOKEN` (written to `.npmrc` by `actions/setup-node`), and only the publish step can see it. Trusted publishing (OIDC) can replace the token later.
 
 ## Rollout
 
@@ -79,4 +90,4 @@ Recommendation: publish the server packages first. Then decide whether the clien
 
 ## Who does what
 
-The CI release workflow performs all publishing. The npm account owner configures trusted publishing (OIDC) for each package, pointing at the release workflow, or provides a CI token as a protected secret. A package must exist on npm (or be configured at the scope level) before its trusted publisher can be set, so the very first publish of a package may need a one-time manual or token-based release.
+The CI release workflow performs all publishing, authenticating with the `NPM_TOKEN_NQPJS` secret of the `npm-publish` environment. Trusted publishing (OIDC) can replace the token later, but it is configured per package on npm after the package exists.

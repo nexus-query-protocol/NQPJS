@@ -1,37 +1,42 @@
-# NQP PostgreSQL Provider
+# @nqp/pg
 
-## Source layout
+[node-postgres](https://node-postgres.com) execution adapter for the Nexus Query Protocol (NQP). It runs NQP queries and mutations against PostgreSQL through the shared `@nqp/postgresql` translator, using parameterized SQL and an allow-list of sources.
 
-- `types/pg-client.ts` — PostgreSQL client contracts and provider options.
-- `errors/postgres-error.ts` — PostgreSQL error-to-protocol-error mapping.
-- `execution/execute-with-signal.ts` — AbortSignal-aware query execution.
-- `pg-nqp-source.ts` — `PgNqpSource` implementation.
-- `index.ts` — public exports.
+## Requirements
 
-## Public imports
+- Node.js 20 or later. The package is ESM-only.
+- `pg` 8 or later, installed as a peer dependency.
 
-```ts
-import {
-    PgNqpSource,
-    mapPostgreSqlError,
-    executeWithSignal,
-    type PgNqpSourceOptions,
-    type PgQueryable,
-    type PgQueryConfig,
-    type PgQueryResult,
-} from "@nqp/pg";
+## Install
+
+```sh
+npm install @nqp/pg @nqp/node @nqp/core pg
 ```
 
-Relative imports use `.js` extensions for Node.js ESM projects configured
-with TypeScript `moduleResolution: "NodeNext"`.
+## Usage
 
-## Notes
+```ts
+import { Pool } from "pg";
+import { NqpNamedQueryService } from "@nqp/node";
+import { PgNqpSource } from "@nqp/pg";
 
-This is a file-organization and formatting pass over the supplied code.
-No algorithms, conditions, error mappings, or public class behavior were
-intentionally changed. `PostgreSqlSourceDefinition` remains imported from
-`@nqp/postgresql` in the client-options module and should be
-re-exported by that package as in the original code.
+const pool = new Pool({ connectionString: process.env.DATABASE_URL });
 
-The archive does not include `package.json` or `tsconfig.json`; those should
-be aligned with the existing workspace.
+const source = new PgNqpSource({
+  client: pool,
+  sources: {
+    customers: "public.customers",
+    auditLog: { schema: "public", object: "audit_log", mutations: ["insert"] },
+  },
+  maxPageSize: 100,
+  queryTimeoutMs: 10_000,
+});
+
+const service = new NqpNamedQueryService(source);
+```
+
+Only the listed sources are reachable, and mutations are available only for sources that opt in. Pass `pool` and `mutationIsolationLevel` to run each mutation in its own transaction.
+
+## Documentation
+
+See the [tutorials](https://github.com/nexus-query-protocol/NQPJS/tree/main/docs/tutorials) for the full guide, including [mutations](https://github.com/nexus-query-protocol/NQPJS/blob/main/docs/tutorials/14-mutations.md).

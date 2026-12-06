@@ -1,6 +1,21 @@
 {
   "name": "@nqp/pg",
-  "version": "1.0.0",
+  "version": "1.0.0-beta.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nexus-query-protocol/NQPJS.git",
+    "directory": "packages/pg"
+  },
+  "homepage": "https://github.com/nexus-query-protocol/NQPJS/tree/main/packages/pg#readme",
+  "bugs": {
+    "url": "https://github.com/nexus-query-protocol/NQPJS/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "description": "Direct node-postgres execution adapter for Nexus Query Protocol.",
   "license": "MIT",
   "keywords": ["nqp", "query", "protocol", "postgresql", "pg"],

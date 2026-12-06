@@ -11,6 +11,7 @@ import type { NqpMutationResponse, NqpQuery } from "@nqp/core";
 import {
     NqpNamedQueryService,
     NqpProtocolError,
+    isNqpProtocolError,
     nqpJsonContentType,
     type NqpExecutionContext,
     type NqpNamedQuerySource,
@@ -423,7 +424,7 @@ function handleError(
     reply: FastifyReply
 ) {
 
-    if (error instanceof NqpProtocolError) {
+    if (isNqpProtocolError(error)) {
 
         return reply
             .code(error.status)
@@ -450,7 +451,7 @@ function handleMutationError(
     request: FastifyRequest
 ) {
 
-    if (error instanceof NqpProtocolError) {
+    if (isNqpProtocolError(error)) {
         return handleError(error, reply);
     }
 

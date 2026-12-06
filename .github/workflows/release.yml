@@ -1,0 +1,52 @@
+name: Release
+
+# Publishes exactly one package per GitHub release. The release tag must be
+# '<package-dir>-v<version>', e.g. 'core-v1.0.0-beta.0'.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: npm-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm-publish
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+      - name: Resolve package from release tag
+        id: release
+        run: node scripts/resolve-release.mjs "$RELEASE_TAG" --check-registry
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+      - name: Check prerelease flag matches the version
+        run: |
+          if [ "${{ steps.release.outputs.dist_tag }}" = "next" ] && [ "${{ github.event.release.prerelease }}" != "true" ]; then
+            echo "Prerelease versions must be published from a GitHub pre-release." >&2
+            exit 1
+          fi
+      - run: pnpm install --frozen-lockfile
+      - name: Build and test the package and its dependencies
+        run: |
+          pnpm --filter "${{ steps.release.outputs.name }}..." run build
+          pnpm --filter "${{ steps.release.outputs.name }}" test
+      - name: Publish
+        run: >
+          pnpm --filter "${{ steps.release.outputs.name }}" publish
+          --provenance --access public
+          --tag "${{ steps.release.outputs.dist_tag }}"
+          --no-git-checks
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN_NQPJS }}
